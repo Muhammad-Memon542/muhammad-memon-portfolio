@@ -97,7 +97,7 @@ export const CONTENT = {
       pos: [-98, -72], r: 10, labelY: 14,
       summary: 'The student teams and communities I help run outside class.',
       body: `<ul>
-               <li><strong>UTMIST, Finance &amp; Internal Operations Director</strong> (Sep 2026 to now). I manage the budget, financial records and University funding applications for one of U of T’s largest AI/ML student organizations, with 8 departments and 150+ volunteers, and oversee procurement, reimbursements and task tracking so the AI conference, hackathons and 10+ ML project teams stay on schedule.</li>
+               <li><strong>UTMIST, Finance &amp; Internal Operations Director</strong> (Sep 2026 to now). I built the $50K+ budget for all 13 departments of one of U of T’s largest AI/ML student organizations, with 150+ volunteers, and automated it so every department’s budget feeds a master budget that updates itself. I also handle financial records, University funding applications, procurement and reimbursements, so the AI conference, hackathons and 10+ ML project teams stay on track.</li>
                <li><strong>DeerHacks, Associate</strong> (Sep 2026 to now). I help organize UTM’s largest annual hackathon, 36 hours with 300+ hackers selected from 600+ applicants, supporting logistics, workshops and sponsor coordination.</li>
                <li><strong>U of T Computer Science Student Council, Logistics Coordinator</strong> (Sep 2025 to Apr 2026). I coordinated 12+ workshops and events reaching 400+ students and aligned timelines, approvals and purchasing across three teams, keeping 95% of events on schedule.</li>
                <li><strong>CodeCipher, Founder</strong> (2024). I started a non-profit teaching coding to 100+ high-school students across 4 schools, with a three-tier curriculum from beginner to advanced. 90% of 80+ participants reported better coding skills and confidence.</li>
@@ -159,9 +159,9 @@ export const CONTENT = {
       { title: 'Experience & Leadership', entries: [
         { title: 'Finance & Internal Operations Director', right: 'Sep 2026 – Present',
           sub: 'University of Toronto Machine Intelligence Student Team (UTMIST)', subRight: 'Toronto, ON',
-          bullets: ['Manage the budget, financial records and University funding applications for a <strong>150+</strong>-volunteer AI/ML club.',
-                    'Oversee procurement and reimbursements across <strong>8</strong> departments, from the annual AI conference to hackathons.',
-                    'Run task tracking that keeps <strong>10+</strong> ML project teams and <strong>8</strong> departments on schedule.'] },
+          bullets: ['Built the <strong>$50K+</strong> budget for all <strong>13</strong> departments of a <strong>150+</strong>-volunteer AI/ML club, from conference to hackathons.',
+                    'Automated all <strong>13</strong> department budgets to feed a self-updating master budget, ending manual merging.',
+                    'Oversee procurement, reimbursements and University funding applications for <strong>10+</strong> ML project teams.'] },
         { title: 'Associate Organizer', right: 'Sep 2026 – Present',
           sub: 'DeerHacks, University of Toronto Mississauga', subRight: 'Mississauga, ON',
           bullets: ['Help run UTM’s largest hackathon: <strong>36 hours</strong>, <strong>300+</strong> hackers selected from <strong>600+</strong> applicants (~<strong>1 in 2</strong> admitted).',
