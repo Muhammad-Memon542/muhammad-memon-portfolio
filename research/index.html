@@ -67,11 +67,11 @@
   <p class="meta">Independent research, Oct 2026 to now &middot; <a href="/assets/GridCast_Technical_Report.pdf">technical report</a> &middot; <a href="https://github.com/Muhammad-Memon542/GridCast">code</a> &middot; <a href="https://github.com/Muhammad-Memon542/GridCast/blob/main/PREREGISTRATION.md">pre-registration</a> &middot; <a href="https://github.com/Muhammad-Memon542/GridCast-forecasts">live forecast log</a></p>
   <p>Ontario moved to a day-ahead electricity market on 1 May 2025. GridCast is a pre-registered study of that market: its research questions, data splits, metrics and decision rules were fixed and hashed before any model saw data. It forecasts the next day's 24 hourly prices as 21 quantiles, with LightGBM quantile regression calibrated by rolling conformalized quantile regression, and publishes a forecast every morning before the 10:00 bid deadline.</p>
   <div class="stats">
-    <div class="stat"><b>16&ndash;26%</b><span>lower CRPS than SARIMAX, LEAR and naive baselines (validation)</span></div>
-    <div class="stat"><b>89.8%</b><span>coverage of 90% intervals on validation</span></div>
+    <div class="stat"><b>10&ndash;23%</b><span>lower CRPS than LEAR, SARIMAX and naive baselines (392-day pre-registered test year)</span></div>
+    <div class="stat"><b>&minus;38%</b><span>error vs. the grid operator&rsquo;s own forecast, issued 11 hours later</span></div>
     <div class="stat"><b>52</b><span>consecutive live forecasts, 89.5% coverage</span></div>
   </div>
-  <p>A placebo-calibrated structural-break analysis found that the redesign did not shift the price level by more than ordinary year-to-year variation, but within-day volatility rose more than at any of 48 placebo dates (calibrated p = 0.02). Test-window results stay sealed until the model configurations are frozen.</p>
+  <p>A placebo-calibrated structural-break analysis found that the redesign did not shift the price level by more than ordinary year-to-year variation, but within-day volatility rose more than at any of 48 placebo dates (calibrated p = 0.02). On the test year, scored once with every model frozen six weeks earlier, LightGBM + CQR was the only model in the 90% model confidence set; its median was no more accurate than LEAR&rsquo;s, so the gain lies in sharper, still-calibrated intervals.</p>
 
   <h3>Energy efficiency in machine learning</h3>
   <p class="meta">Research contributor, 2025 to now &middot; PyTorch, quantization, pruning</p>

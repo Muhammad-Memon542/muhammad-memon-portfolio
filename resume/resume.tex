@@ -102,7 +102,7 @@
           {\textbf{GridCast --- Probabilistic Electricity Price Forecasting} $|$ \emph{Python, LightGBM, Azure}}{Oct 2026 -- Present}
           \resumeItemListStart
             \resumeItem{\textbf{Pre-registered} a four-question study of Ontario's May 2025 electricity market redesign: hypotheses, splits, metrics and decision rules were fixed before any model saw data.}
-            \resumeItem{Forecast the next day's 24 hourly prices as 21 calibrated quantiles (LightGBM quantile regression + conformalized quantile regression); \textbf{16--26\% lower CRPS} than SARIMAX, LEAR and naive baselines on validation (Diebold--Mariano, Holm-adjusted $p < 0.001$), with 90\% intervals covering 89.8\%.}
+            \resumeItem{Forecast the next day's 24 hourly prices as 21 calibrated quantiles (LightGBM quantile regression + conformalized quantile regression); on a pre-registered 392-day test year, \textbf{10--23\% lower CRPS} than LEAR, SARIMAX and naive baselines (Holm-adjusted $p < 0.001$), 90\% coverage 90.1\%, and 38\% lower error than the grid operator's own forecast.}
             \resumeItem{Live at \href{https://gridcast.muhammadmemon.ca}{\underline{gridcast.muhammadmemon.ca}}: 52 consecutive daily forecasts issued before the 10:00 bid deadline and scored out of sample (90\% coverage 89.5\%), on a leakage-tested pipeline over 13,000+ market reports.}
             \resumeItem{Showed with placebo-calibrated structural-break tests (48 placebo dates) that the redesign roughly \textbf{tripled within-day price volatility}, while the rise in average price stayed within normal year-to-year variation.}
           \resumeItemListEnd
