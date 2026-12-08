@@ -10,7 +10,7 @@
 <script>try{var s=localStorage.getItem('archipelago-sky');if(s==='day'||s==='night')document.documentElement.setAttribute('data-sky',s);}catch(e){}</script>
 
 <title>Muhammad Memon &mdash; Statistics &amp; Machine Learning</title>
-<meta name="description" content="Portfolio of Muhammad Memon, a Statistical Science student at the University of Toronto researching probabilistic forecasting and uncertainty quantification. Sail between islands, or read the plain research page." />
+<meta name="description" content="Muhammad Memon studies Statistical Science at the University of Toronto and researches probabilistic forecasting. His pre-registered GridCast forecasts beat standard benchmarks by 10–23% on a 392-day test year. Seeking a summer 2027 research position." />
 <meta name="author" content="Muhammad Memon" />
 
 <!-- Icons -->
@@ -28,7 +28,7 @@
 <meta property="og:locale" content="en_CA" />
 <meta property="og:url" content="https://muhammadmemon.ca/" />
 <meta property="og:title" content="Muhammad Memon &mdash; Statistics &amp; Machine Learning" />
-<meta property="og:description" content="An explorable 3D portfolio. Sail between islands to see projects, research, leadership and a resume." />
+<meta property="og:description" content="Statistics student at U of T researching probabilistic forecasting. Sail an explorable 3D archipelago of projects, research and leadership, or read the plain research page." />
 <meta property="og:image" content="https://muhammadmemon.ca/og-image.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
@@ -36,7 +36,7 @@
 <meta property="og:image:alt" content="A low-poly night seascape with a striped lighthouse on an island, beneath the name Muhammad Memon." />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Muhammad Memon &mdash; Statistics &amp; Machine Learning" />
-<meta name="twitter:description" content="An explorable 3D portfolio. Sail between islands to see projects, research, leadership and a resume." />
+<meta name="twitter:description" content="Statistics student at U of T researching probabilistic forecasting. Sail an explorable 3D archipelago of projects, research and leadership, or read the plain research page." />
 <meta name="twitter:image" content="https://muhammadmemon.ca/og-image.png" />
 
 <!-- Fonts -->
@@ -47,7 +47,7 @@
 <!-- Styles, in cascade order -->
 <link rel="stylesheet" href="styles/base.css?v=52fedcce3c" />
 <link rel="stylesheet" href="styles/hud.css?v=7fcb2174db" />
-<link rel="stylesheet" href="styles/overlays.css?v=056b537fff" />
+<link rel="stylesheet" href="styles/overlays.css?v=a404adf98c" />
 <link rel="stylesheet" href="styles/tour.css?v=e4070fa58f" />
 <link rel="stylesheet" href="styles/reader.css?v=e2ce2d5907" />
 <link rel="stylesheet" href="styles/responsive.css?v=c0f108aac7" />
@@ -60,7 +60,7 @@
 <script type="importmap">
 {
   "imports": {
-    "./src/content.js": "./src/content.js?v=90235f0208",
+    "./src/content.js": "./src/content.js?v=ee60fcc24b",
     "./src/scene/fireworks.js": "./src/scene/fireworks.js?v=b683fad907",
     "./src/scene/flotsam.js": "./src/scene/flotsam.js?v=d5e0f18c55",
     "./src/scene/lookout.js": "./src/scene/lookout.js?v=be33caaea9",
@@ -75,7 +75,7 @@
 }
 </script>
 <link rel="modulepreload" href="src/main.js?v=8fdbece398" />
-<link rel="modulepreload" href="src/content.js?v=90235f0208" />
+<link rel="modulepreload" href="src/content.js?v=ee60fcc24b" />
 <link rel="modulepreload" href="src/utils.js?v=104a2f64a1" />
 <link rel="modulepreload" href="src/scene/primitives.js?v=69f23490b3" />
 <link rel="modulepreload" href="src/scene/water.js?v=b19fa861a9" />
@@ -96,9 +96,9 @@
   "image": "https://muhammadmemon.ca/og-image.png",
   "jobTitle": "Statistical Science student",
   "email": "mailto:muhammadmemon542@gmail.com",
-  "description": "Statistical Science student at the University of Toronto building machine-learning tools.",
+  "description": "Statistical Science student at the University of Toronto researching probabilistic forecasting, conformal prediction and applied regression.",
   "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Toronto" },
-  "knowsAbout": ["Statistics", "Machine learning", "Probabilistic forecasting", "Conformal prediction", "Uncertainty quantification"],
+  "knowsAbout": ["Statistics", "Machine learning", "Probabilistic forecasting", "Conformal prediction", "Uncertainty quantification", "Regression analysis", "Time series"],
   "sameAs": [
     "https://www.linkedin.com/in/muhammad-memon22",
     "https://github.com/Muhammad-Memon542"
@@ -137,7 +137,7 @@
       </button>
     </div>
     <div class="stats">
-      <span class="stat"><b id="stat-islands">0/8</b> islands</span>
+      <span class="stat"><b id="stat-islands">0/9</b> islands</span>
       <span class="stat"><b id="stat-bottles">0/4</b> bottles</span>
     </div>
     <aside id="scroll" class="scroll" aria-label="Map of the islands">
@@ -196,7 +196,8 @@
   <div class="intro-inner">
     <p class="intro-role" data-role>Statistics &amp; machine learning</p>
     <h1 class="intro-name" data-name>Muhammad Memon</h1>
-    <p class="intro-tag" data-tagline>I study statistics at the University of Toronto and research probabilistic forecasting. Sail between the islands to see what I’ve been working on.</p>
+    <p class="intro-tag" data-tagline>I study statistics at the University of Toronto and build forecasts that say how sure they are. Sail between the islands to see what I’ve been working on.</p>
+    <a class="intro-news" href="https://gridcast.muhammadmemon.ca" target="_blank" rel="noopener"><span class="intro-news-dot" aria-hidden="true"></span><span><strong>Latest result:</strong> my GridCast forecasts beat the grid operator&rsquo;s own price forecast by 38% on a pre-registered test year</span><span class="intro-news-arrow" aria-hidden="true">&rarr;</span></a>
     <div class="intro-actions">
       <button id="start" class="btn btn-primary btn-big" type="button">Set sail</button>
       <button class="btn btn-ghost btn-big" data-tour-start type="button"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13.4 6.6l-2.1 4.7-4.7 2.1 2.1-4.7z" fill="currentColor"/></svg>Take the guided tour</button>
