@@ -81,7 +81,7 @@ export const CONTENT = {
       ]
     },
     {
-      id: 'beaches', kind: 'crystal', section: 'work',
+      id: 'beaches', kind: 'beach', section: 'work',
       title: 'Beach Water', sub: 'E. coli across Toronto beaches', color: '#e8962e',
       pos: [124, -46], r: 12, labelY: 17,
       cover: '<path d="M10,78 C30,66 50,66 70,78 C90,90 110,90 130,78 C150,66 170,66 190,78 L190,112 L10,112 Z" fill="currentColor" opacity=".35"/><g fill="currentColor"><path d="M52,14 C52,14 38,34 38,44 A14,14 0 0 0 66,44 C66,34 52,14 52,14 Z"/><rect x="104" y="40" width="12" height="30" rx="3"/><rect x="122" y="26" width="12" height="44" rx="3"/><rect x="140" y="12" width="12" height="58" rx="3"/></g>',
@@ -93,7 +93,7 @@ export const CONTENT = {
       tags: ['Linear regression', 'Model selection', 'Regression diagnostics', 'Public health', 'Open data']
     },
     {
-      id: 'reportback', kind: 'stack', section: 'work',
+      id: 'reportback', kind: 'hall', section: 'work',
       title: 'ReportBack TO', sub: 'Did City Hall report back?', color: '#1fa596',
       pos: [28, -112], r: 11, labelY: 18,
       cover: '<g fill="currentColor"><rect x="24" y="22" width="52" height="68" rx="5"/><rect x="124" y="30" width="52" height="68" rx="5"/></g><g fill="rgba(0,0,0,.18)"><rect x="33" y="34" width="34" height="5" rx="2.5"/><rect x="33" y="46" width="28" height="5" rx="2.5"/><rect x="33" y="58" width="34" height="5" rx="2.5"/><rect x="133" y="42" width="34" height="5" rx="2.5"/><rect x="133" y="54" width="22" height="5" rx="2.5"/><rect x="133" y="66" width="34" height="5" rx="2.5"/></g><path d="M80,56 C96,40 104,40 120,56" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M110,50 L120,56 L112,66" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -137,7 +137,7 @@ export const CONTENT = {
   bottles: [
     { pos: [46, 34], note: 'Chess, badminton, weightlifting and video games. That’s where the rest of my week goes.' },
     { pos: [-136, -8], note: 'Lectra went from nothing to a working, prize-winning prototype inside a single 24-hour hackathon.' },
-    { pos: [166, 22], note: 'This whole archipelago is built in code: no image files, no textures. Every shape you see is generated at runtime.' },
+    { pos: [166, 22], note: 'Not a single image file out here. The boat and two of the landmarks were modelled in Blender by script, and everything else is generated as the page loads.' },
     { pos: [-52, -152], note: 'DeerHacks picks 300+ hackers from over 600 applicants. If you’re one of them, come say hi.' }
   ],
   /* The resume shown in the Logbook. The downloadable PDF lives in /assets (filename below). */
@@ -222,7 +222,7 @@ export const CONTENT = {
     finale: 'That’s the whole archipelago! Thanks for sailing with me. The sea’s all yours now.'
   },
   /* Credit line at the foot of the plain page. */
-  colophon: { text: 'Built by hand with Three.js and plain JavaScript. No framework, no image files.', label: 'Read this site’s source on GitHub', href: 'https://github.com/Muhammad-Memon542/muhammad-memon-portfolio' },
+  colophon: { text: 'Built with Three.js and plain JavaScript, plus a few models scripted in Blender. No framework, no image files.', label: 'Read this site’s source on GitHub', href: 'https://github.com/Muhammad-Memon542/muhammad-memon-portfolio' },
   allBottles: 'That’s all four. Thorough people make the best collaborators, so come say hi at the Signal Tower.',
   allIslands: 'You’ve visited every island. Thanks for sailing all the way through.'
 };

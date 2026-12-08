@@ -43,3 +43,7 @@ kbd{font-family:var(--body);font-size:.8em;font-weight:700;padding:.05em .45em;b
    is drawn, so the sea fades in behind the intro. The stylesheet never hides the canvas on
    its own: if the script is missing, stale or fails, the scene must still be able to show. */
 .scene-pending #scene{opacity:0}
+
+/* a soft cinematic frame over the 3D scene: pulls the eye to the boat, costs no GPU work */
+.vignette{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse 85% 75% at 50% 55%,rgba(6,22,34,0) 58%,rgba(6,22,34,.22) 100%);transition:opacity .9s ease}
+.scene-pending .vignette{opacity:0}

@@ -45,7 +45,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Big+Shoulders+Display:wght@600;700;800&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet" />
 
 <!-- Styles, in cascade order -->
-<link rel="stylesheet" href="styles/base.css?v=52fedcce3c" />
+<link rel="stylesheet" href="styles/base.css?v=d423b47a74" />
 <link rel="stylesheet" href="styles/hud.css?v=7fcb2174db" />
 <link rel="stylesheet" href="styles/overlays.css?v=a404adf98c" />
 <link rel="stylesheet" href="styles/tour.css?v=e4070fa58f" />
@@ -60,32 +60,38 @@
 <script type="importmap">
 {
   "imports": {
-    "./src/content.js": "./src/content.js?v=ee60fcc24b",
+    "./src/content.js": "./src/content.js?v=eaaf24c63b",
     "./src/scene/fireworks.js": "./src/scene/fireworks.js?v=b683fad907",
     "./src/scene/flotsam.js": "./src/scene/flotsam.js?v=d5e0f18c55",
     "./src/scene/lookout.js": "./src/scene/lookout.js?v=be33caaea9",
-    "./src/scene/monuments.js": "./src/scene/monuments.js?v=d001a4fab4",
-    "./src/scene/palette.js": "./src/scene/palette.js?v=87a59b6108",
-    "./src/scene/primitives.js": "./src/scene/primitives.js?v=69f23490b3",
+    "./src/scene/models/beach.js": "./src/scene/models/beach.js?v=f211747aec",
+    "./src/scene/models/boat.js": "./src/scene/models/boat.js?v=0ea730a3bb",
+    "./src/scene/models/hall.js": "./src/scene/models/hall.js?v=6c87bf420b",
+    "./src/scene/monuments.js": "./src/scene/monuments.js?v=4132dc8c91",
+    "./src/scene/palette.js": "./src/scene/palette.js?v=924690675f",
+    "./src/scene/primitives.js": "./src/scene/primitives.js?v=2ad7683cc5",
     "./src/scene/quality.js": "./src/scene/quality.js?v=88c06790f2",
-    "./src/scene/water.js": "./src/scene/water.js?v=b19fa861a9",
+    "./src/scene/water.js": "./src/scene/water.js?v=c0f911355e",
     "./src/scene/wildlife.js": "./src/scene/wildlife.js?v=0c72c70024",
     "./src/utils.js": "./src/utils.js?v=104a2f64a1"
   }
 }
 </script>
-<link rel="modulepreload" href="src/main.js?v=8fdbece398" />
-<link rel="modulepreload" href="src/content.js?v=ee60fcc24b" />
+<link rel="modulepreload" href="src/main.js?v=de0da64e79" />
+<link rel="modulepreload" href="src/content.js?v=eaaf24c63b" />
 <link rel="modulepreload" href="src/utils.js?v=104a2f64a1" />
-<link rel="modulepreload" href="src/scene/primitives.js?v=69f23490b3" />
-<link rel="modulepreload" href="src/scene/water.js?v=b19fa861a9" />
-<link rel="modulepreload" href="src/scene/monuments.js?v=d001a4fab4" />
-<link rel="modulepreload" href="src/scene/palette.js?v=87a59b6108" />
+<link rel="modulepreload" href="src/scene/primitives.js?v=2ad7683cc5" />
+<link rel="modulepreload" href="src/scene/water.js?v=c0f911355e" />
+<link rel="modulepreload" href="src/scene/monuments.js?v=4132dc8c91" />
+<link rel="modulepreload" href="src/scene/palette.js?v=924690675f" />
 <link rel="modulepreload" href="src/scene/flotsam.js?v=d5e0f18c55" />
 <link rel="modulepreload" href="src/scene/wildlife.js?v=0c72c70024" />
 <link rel="modulepreload" href="src/scene/quality.js?v=88c06790f2" />
 <link rel="modulepreload" href="src/scene/lookout.js?v=be33caaea9" />
 <link rel="modulepreload" href="src/scene/fireworks.js?v=b683fad907" />
+<link rel="modulepreload" href="src/scene/models/boat.js?v=0ea730a3bb" />
+<link rel="modulepreload" href="src/scene/models/beach.js?v=f211747aec" />
+<link rel="modulepreload" href="src/scene/models/hall.js?v=6c87bf420b" />
 
 <script type="application/ld+json">
 {
@@ -108,6 +114,7 @@
 </head>
 <body class="is-intro">
 <canvas id="scene" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
 <div id="labels" aria-hidden="true"></div>
 
 <header class="hud">
@@ -247,6 +254,6 @@
 <!-- Three.js r128 (MIT). Classic script: sets the global THREE before the module runs. -->
 <script src="vendor/three.min.js"></script>
 <!-- Application entry point (ES module). -->
-<script type="module" src="src/main.js?v=8fdbece398"></script>
+<script type="module" src="src/main.js?v=de0da64e79"></script>
 </body>
 </html>

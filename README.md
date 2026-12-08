@@ -11,9 +11,10 @@ build step, no dependencies to install.**
 
 ### What's interesting about it
 
-- **Everything is generated in code.** There are no image files or textures in the
-  scene — islands, trees, monuments, the boat and the parchment map are all built from
-  geometry at runtime, seeded so the world is identical on every load.
+- **No image files or textures.** Islands, trees, most monuments and the parchment map
+  are built from geometry at runtime, seeded so the world is identical on every load.
+  The boat, the lifeguard stand and the City Hall landmark are modelled in Blender by
+  script (`blender/`) and ship as compact JS data, so they still need no loader or images.
 - **The map is drawn from the real world.** The scroll map isn't hand-drawn; it slices
   the actual island meshes at the waterline, so the coastlines always match what you sail past.
 - **The sea is a playground.** Rafts of barrels and crates scatter and tumble when you
@@ -100,7 +101,10 @@ Then publish the repository root as a static site — there's nothing to build:
 │       ├── wildlife.js      Circling gulls and breaching dolphin pods
 │       ├── lookout.js       The tour guide in his crow's nest
 │       ├── fireworks.js     Rockets, bursts and sparkles for the tour
-│       └── palette.js       Day / dusk / night colour stops
+│       ├── palette.js       Day / dusk / night colour stops
+│       └── models/          Generated Blender models (boat, beach, hall) as JS data
+├── blender/                 Blender scripts for those models; `python3 blender/build.py`
+│                            (needs `pip install bpy==5.3.1`) regenerates src/scene/models/
 ├── vendor/three.min.js      Three.js r128 (MIT)
 ├── assets/
 │   ├── Muhammad_Memon_Resume.pdf

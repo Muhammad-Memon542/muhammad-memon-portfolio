@@ -92,3 +92,27 @@ export function strut(b, mat, a, c, rad) {
   _m4.compose(_mid.addVectors(a, c).multiplyScalar(0.5), _q, _scl.set(rad, len, rad));
   b.add(mat, GEO.cyl6.toNonIndexed(), _m4);
 }
+
+/*
+ * Models made in Blender (see blender/build.py) ship as plain JS data: per material, a
+ * base64 run of int16 triangle positions. One flat-shaded mesh per palette material
+ * keeps the draw calls as low as the hand-built props.
+ */
+export function buildModel(data, parent, mats = MAT, cast = true) {
+  const g = new THREE.Group();
+  for (const [name, b64] of Object.entries(data.parts)) {
+    const bin = atob(b64), n = bin.length >> 1, pos = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      const v = bin.charCodeAt(2 * i) | (bin.charCodeAt(2 * i + 1) << 8);
+      pos[i] = (v > 32767 ? v - 65536 : v) / data.scale;
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.computeVertexNormals();
+    const mat = mats[name] || MAT[name];
+    if (!mat) throw new Error(`model material "${name}" is not in the palette`);
+    mesh(geo, mat, g, 0, 0, 0, cast);
+  }
+  parent.add(g);
+  return g;
+}

@@ -5,7 +5,9 @@
  * and adds meshes to that group. Anything that needs to move each frame registers a
  * callback on `animators` rather than driving its own loop.
  */
-import { M, MAT, GEO, Batch, mesh, scratch, strut, xf } from './primitives.js';
+import { M, MAT, GEO, Batch, buildModel, mesh, scratch, strut, xf } from './primitives.js';
+import BEACH_MODEL from './models/beach.js';
+import HALL_MODEL from './models/hall.js';
 import { lerp } from '../utils.js';
 
 export function addTree(b, x, y, z, rnd) {
@@ -94,6 +96,23 @@ export function createMonumentBuilders({ animators, beamMaterial, onLantern }) {
         gem.rotation.y = t * 0.6; gem.position.y = 6.5 + Math.sin(t * 1.3) * 0.45;
         sats.forEach((s, i) => { const a = t * 0.9 + i * 2.094; s.position.set(Math.cos(a) * 3.8, 6.5 + Math.sin(t * 1.7 + i) * 0.8, Math.sin(a) * 3.8); s.rotation.y = t * 2; });
       });
+    },
+    /* Beach Water: lifeguard stand, umbrella and results board (blender/beach.py). The
+       red flag (water unsafe to swim) is the one moving part, so it is built here. */
+    beach(g) {
+      buildModel(BEACH_MODEL, g);
+      const [fx, fy, fz] = BEACH_MODEL.meta.flag;
+      const pivot = new THREE.Group(); pivot.position.set(fx, fy - 0.08, fz); g.add(pivot);
+      const flagGeo = new THREE.BufferGeometry();
+      flagGeo.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0, 0, -0.75, 0, -1.3, -0.38, 0], 3));
+      flagGeo.computeVertexNormals();
+      mesh(flagGeo, M(0xd7263d, { side: THREE.DoubleSide }), pivot, 0, 0, 0, false);
+      animators.push(t => { pivot.rotation.y = Math.sin(t * 2.3) * 0.35 + 0.4; });
+    },
+    /* ReportBack: a nod to Toronto City Hall (blender/hall.py); its glass lights up at night */
+    hall(g) {
+      const m = buildModel(HALL_MODEL, g);
+      m.scale.setScalar(0.82);
     },
     knot(g, def) {
       const c = new THREE.Color(def.color);

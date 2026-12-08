@@ -20,7 +20,8 @@ import { CONTENT } from './content.js';
 import {
   mulberry32, hashStr, clamp, lerp, damp, angDiff, lerpAngle, waveH, isExt, findOpenWater,
 } from './utils.js';
-import { MAT, GEO, Batch, jitter, mesh, xf } from './scene/primitives.js';
+import { MAT, GEO, Batch, buildModel, jitter, mesh, xf } from './scene/primitives.js';
+import BOAT_MODEL from './scene/models/boat.js';
 import { createWater } from './scene/water.js';
 import { addTree, createMonumentBuilders } from './scene/monuments.js';
 import { PALETTE, SKY_COLS, SKY_NUMS } from './scene/palette.js';
@@ -496,7 +497,8 @@ function buildIsland(def) {
     rocks.push([Math.cos(a) * d, Math.sin(a) * d, s]);
     b.add(rnd() < 0.5 ? MAT.rock : MAT.rock2, xf(GEO.dodeca, Math.cos(a) * d, 0.4 + rnd() * 0.6, Math.sin(a) * d, rnd() * 3, rnd() * 3, 0, s, s * 0.75, s));
   }
-  const clear = ['cabin', 'observatory', 'tower', 'logbook', 'turbine'].includes(def.kind) ? 0.5 : 0.4;
+  /* inner radius kept free of trees, as a share of r, so they don't grow through the landmark */
+  const clear = { beach: 0.52, hall: 0.6 }[def.kind] ?? (['cabin', 'observatory', 'tower', 'logbook', 'turbine'].includes(def.kind) ? 0.5 : 0.4);
   const nTrees = Math.round(r * 0.65);
   for (let i = 0; i < nTrees; i++) {
     const a = rnd() * Math.PI * 2, d = r * (clear + rnd() * (0.72 - clear));
@@ -540,24 +542,10 @@ const home = islands.find(i => i.def.section === 'home') || islands[0];
 /* ---------- the boat ---------- */
 const boat = { x: home.dockX, z: home.dockZ, h: Math.atan2(home.pierX, home.pierZ), vx: 0, vz: 0, turn: 0, y: 0, pitch: 0, roll: 0 };
 const boatG = new THREE.Group(); boatG.rotation.order = 'YXZ'; scene.add(boatG);
-const hullShape = new THREE.Shape();
-hullShape.moveTo(0, 2.7);
-hullShape.quadraticCurveTo(1.2, 1.5, 1.2, 0);
-hullShape.lineTo(1.02, -1.9);
-hullShape.lineTo(-1.02, -1.9);
-hullShape.lineTo(-1.2, 0);
-hullShape.quadraticCurveTo(-1.2, 1.5, 0, 2.7);
-const hullGeo = new THREE.ExtrudeGeometry(hullShape, { depth: 0.9, bevelEnabled: true, bevelThickness: 0.12, bevelSize: 0.1, bevelSegments: 1, curveSegments: 5 });
-hullGeo.rotateX(Math.PI / 2);
-{ const p = hullGeo.attributes.position; for (let i = 0; i < p.count; i++) if (p.getY(i) < -0.5) p.setX(i, p.getX(i) * 0.62); }
-hullGeo.translate(0, 0.75, 0);
-mesh(hullGeo, MAT.navy, boatG);
-const deckGeo = new THREE.ShapeGeometry(hullShape, 5);
-deckGeo.rotateX(-Math.PI / 2); deckGeo.rotateY(Math.PI); deckGeo.scale(0.9, 1, 0.9); deckGeo.translate(0, 0.885, 0);
-mesh(deckGeo, MAT.wood, boatG);
-mesh(GEO.box, MAT.cream, boatG, 0, 1.3, -0.55).scale.set(1.3, 0.85, 1.5);
-mesh(GEO.box, MAT.yellow, boatG, 0, 1.78, -0.55).scale.set(1.45, 0.14, 1.7);
-for (const s of [-1, 1]) mesh(GEO.box, MAT.dark, boatG, s * 0.66, 1.35, -0.55, false).scale.set(0.04, 0.3, 0.9);
+/* Hull, deck, coachroof, cockpit, rudder and deck hardware are one Blender model
+   (blender/boat.py). The rig stays here because it moves: the mainsail swings on its
+   pivot, the flag streams, and the lookout climbs the mast. */
+buildModel(BOAT_MODEL, boatG);
 mesh(new THREE.CylinderGeometry(0.06, 0.09, 4.6, 6), MAT.woodDark, boatG, 0, 3.1, 0.45);
 const sailPivot = new THREE.Group(); sailPivot.position.set(0, 0, 0.45); boatG.add(sailPivot);
 /*
@@ -582,7 +570,8 @@ mainGeo.computeVertexNormals();
 mesh(mainGeo, MAT.sail, sailPivot);
 mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.9, 5), MAT.woodDark, sailPivot, 0, BOOM_Y, -0.95).rotation.x = Math.PI / 2;
 const jibGeo = new THREE.BufferGeometry();
-jibGeo.setAttribute('position', new THREE.Float32BufferAttribute([0, 5.0, 0.52, 0, 1.0, 0.6, 0, 1.0, 2.35], 3));
+/* head near the masthead, tack on the stemhead fitting, clew just above the coachroof */
+jibGeo.setAttribute('position', new THREE.Float32BufferAttribute([0, 5.0, 0.52, 0, 1.8, 0.66, 0, BOAT_MODEL.meta.deck_probe['2.35'] + 0.14, 2.35], 3));
 jibGeo.computeVertexNormals();
 mesh(jibGeo, MAT.sail, boatG);
 const flagPivot = new THREE.Group(); flagPivot.position.set(0, 5.45, 0.45); boatG.add(flagPivot);
@@ -1129,7 +1118,9 @@ const GLYPH = {
   stack: '<path d="M-4.5,6 L4.5,6 L4.5,1.5 L-4.5,1.5 Z"/><path d="M-3.6,1.5 L3.6,1.5 L3.6,-2.6 L-3.6,-2.6 Z"/><path d="M-2.6,-2.6 L2.6,-2.6 L2.6,-6 L-2.6,-6 Z"/>',
   observatory: '<path d="M-5.5,4.5 L-5.5,0 A5.5,5.5 0 0 1 5.5,0 L5.5,4.5 Z"/><path d="M1,-3.5 L5.5,-7.5"/>',
   tower: '<path d="M-3.5,6 L0,-6 L3.5,6 Z" style="fill:none"/><circle cx="0" cy="-6.5" r="1.8"/>',
-  turbine: '<path d="M-1.1,7 L-0.5,-2 L0.5,-2 L1.1,7 Z"/><path d="M0,-2 L-0.9,-8.5 L0.9,-8.5 Z M0,-2 L6,0.2 L5.2,1.8 Z M0,-2 L-5.2,1.8 L-6,0.2 Z"/>'
+  turbine: '<path d="M-1.1,7 L-0.5,-2 L0.5,-2 L1.1,7 Z"/><path d="M0,-2 L-0.9,-8.5 L0.9,-8.5 Z M0,-2 L6,0.2 L5.2,1.8 Z M0,-2 L-5.2,1.8 L-6,0.2 Z"/>',
+  beach: '<path d="M-6,-1 Q0,-8 6,-1 Z"/><path d="M-0.5,-1 L0.5,-1 L0.5,7 L-0.5,7 Z"/>',
+  hall: '<path d="M-6.5,6 L-6.5,-6 Q-3,-3.5 -2.6,0 L-2.6,6 Z"/><path d="M6.5,6 L6.5,-3.5 Q3,-1.5 2.6,1 L2.6,6 Z"/><ellipse cx="0" cy="2.2" rx="3" ry="1.3"/>'
 };
 function buildMap() {
   const rhumbs = [];

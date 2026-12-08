@@ -28,6 +28,9 @@ const WATER_COLOR = `
   wcol *= 1.0 - 0.1 * smoothstep(9.0, 15.0, dC) * (1.0 - smoothstep(15.0, 24.0, dC));   /* darker drop-off where the shallows end */
   #ifndef CHEAP_WATER
   wcol *= 0.95 + 0.1 * wNoise(vWPos.xz * 0.016 + uTime * 0.015);
+  /* drifting cloud shadows: broad, slow patches that give the open sea some depth */
+  float cloudSh = smoothstep(0.5, 0.8, wNoise(vWPos.xz * 0.0065 + vec2(uTime * 0.006, uTime * 0.0035)));
+  wcol *= 1.0 - 0.13 * cloudSh * uFoamK;
   #endif
   wcol = mix(wcol, uCrest, smoothstep(0.6, 1.45, wave) * 0.35);
   wcol *= 1.0 - (1.0 - smoothstep(-1.4, -0.3, wave)) * 0.18;
@@ -36,6 +39,11 @@ const WATER_COLOR = `
   float lap = fract(dC * 0.2 + uTime * 0.28);   /* swell rolls in toward the shore */
   float ring = smoothstep(0.0, 0.05, lap) * (1.0 - smoothstep(0.1, 0.2, lap));
   foam = max(foam, ring * (1.0 - smoothstep(1.0, 9.0, dC)) * smoothstep(0.35, 0.6, fn) * 0.6);
+  #ifndef CHEAP_WATER
+  /* whitecaps: flecks of foam on the tallest crests, out in open water */
+  float capN = wNoise(vWPos.xz * 0.85 + vec2(uTime * 0.31, uTime * 0.17));
+  foam = max(foam, smoothstep(0.8, 1.25, wave) * smoothstep(0.6, 0.78, capN) * smoothstep(6.0, 14.0, dC) * 0.5);
+  #endif
   foam *= uFoamK;
   diffuseColor.rgb = mix(wcol, uFoam, foam);`;
 /* tilt each facet's lighting normal a little more than the geometry does, so the low-poly facets read clearly */
