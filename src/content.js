@@ -145,7 +145,7 @@ export const CONTENT = {
                     'Cut error <strong>38%</strong> vs. the grid operator’s own forecast, with <strong>90.1%</strong> coverage and <strong>22–35% narrower</strong> intervals.',
                     'Shipped a live Azure pipeline over <strong>13,000+</strong> reports: <strong>52/52</strong> forecasts before the bid deadline, <strong>89.5%</strong> coverage.',
                     'Showed Ontario’s 2025 market redesign <strong>tripled</strong> intraday volatility, beyond all <strong>48</strong> placebo dates (p = 0.02).'] },
-        { title: 'E. coli Across Toronto Beaches — Research Poster', tech: 'Regression, team of 4', right: 'Sep 2026 – Dec 2026',
+        { title: 'E. coli Across Toronto Beaches — Research Project', tech: 'Regression, team of 4', right: 'Sep 2026 – Dec 2026',
           bullets: ['Modelled <strong>1,573</strong> beach-days at <strong>10</strong> Toronto beaches with log-linear regression and a rain × beach interaction.',
                     'Found river mouths react most: <strong>+64%</strong> E. coli per 10 mm of rain at Marie Curtis vs. <strong>−6%</strong> at Gibraltar Point.',
                     'Selected the model from <strong>4</strong> candidates via stepwise AIC/BIC and partial F-tests, with full influence diagnostics.'] },
