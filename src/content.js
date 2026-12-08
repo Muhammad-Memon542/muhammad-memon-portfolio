@@ -19,7 +19,7 @@ export const CONTENT = {
       title: 'Home Harbor', sub: 'Start here', color: '#d7263d',
       pos: [0, 0], r: 13, pier: Math.PI / 2, labelY: 23,
       summary: 'Hi, I’m Muhammad. I study Statistical Science at the University of Toronto and research probabilistic forecasting and uncertainty quantification. I’m looking for a summer 2027 research position.',
-      body: `<p>Every island holds one chapter: my resume, a bit about me, four things I’ve built, the teams I help run, and a signal tower for getting in touch.</p>
+      body: `<p>Every island holds one chapter: my resume, a bit about me, three things I’ve built or studied, the teams I help run, and a signal tower for getting in touch.</p>
              <p>Sail close to an island and go ashore to read it, or click an island’s name and the boat will take you there. Four bottles are drifting somewhere out at sea, each with a note inside.</p>
              <p>Short on time? Take the guided tour and the lookout will sail you round every island.</p>`,
       actions: ['tour', 'resume'],
@@ -38,9 +38,9 @@ export const CONTENT = {
       pos: [-78, 52], r: 12, labelY: 14,
       summary: 'Specialist in Statistical Science: Theory and Methods at the University of Toronto, St. George.',
       meta: [['Studying', 'Statistical Science, Specialist'], ['School', 'University of Toronto'], ['Graduating', 'May 2028 (expected)'], ['Based in', 'Toronto']],
-      body: `<p>My coursework covers probability, mathematical statistics, linear algebra, multivariable calculus and computer science. Outside class I work on the applied side: a machine-learning system that forecasts Ontario electricity prices, research on energy-efficient model training, AI tools built at hackathons, and a summer with an asset-management team.</p>
+      body: `<p>My coursework covers probability, mathematical statistics, linear algebra, multivariable calculus and computer science. Outside class I work on the applied side: a machine-learning system that forecasts Ontario electricity prices, a regression study of E. coli at Toronto’s beaches, a search tool over City Council records, and AI tools built at hackathons.</p>
              <p>Away from the keyboard you’ll find me playing chess or badminton, lifting, or gaming.</p>`,
-      tags: ['Python', 'R', 'SQL', 'C++', 'Java', 'JavaScript', 'PyTorch', 'pandas', 'scikit-learn', 'LightGBM', 'statsmodels', 'DuckDB', 'Transformers & LLMs', 'RAG', 'OCR pipelines', 'Docker', 'AWS', 'Google Cloud', 'Git', 'Bloomberg Terminal']
+      tags: ['Python', 'R', 'SQL', 'C++', 'Java', 'JavaScript', 'PyTorch', 'pandas', 'scikit-learn', 'LightGBM', 'statsmodels', 'DuckDB', 'Transformers & LLMs', 'RAG', 'OCR pipelines', 'Postgres', 'pgvector', 'Docker', 'AWS', 'Google Cloud', 'Git']
     },
     {
       id: 'gridcast', kind: 'turbine', section: 'work',
@@ -80,26 +80,16 @@ export const CONTENT = {
       ]
     },
     {
-      id: 'efficient-ml', kind: 'crystal', section: 'work',
-      title: 'Leaner Models', sub: 'Energy-efficient ML research', color: '#e8962e',
+      id: 'beaches', kind: 'crystal', section: 'work',
+      title: 'Beach Water', sub: 'E. coli across Toronto beaches', color: '#e8962e',
       pos: [124, -46], r: 12, labelY: 17,
-      cover: '<polygon points="112,8 60,68 94,68 84,112 140,48 104,48" fill="currentColor"/><polygon points="94,68 84,112 140,48 118,48" fill="rgba(0,0,0,.14)"/>',
-      summary: 'Research on how much energy it takes to train and run models, and how to cut it without losing accuracy.',
-      meta: [['Role', 'Research contributor'], ['Since', '2025'], ['Built with', 'PyTorch, quantization, pruning']],
-      body: `<p>I benchmarked compute and energy trade-offs across six model architectures and found configurations that cut training energy by about 30%.</p>
-             <p>I also profiled PyTorch training runs and applied quantization and pruning, which brought inference cost down by about 40% with less than 2% accuracy loss.</p>`,
-      tags: ['Model compression', 'Benchmarking', 'Profiling']
-    },
-    {
-      id: 'fund-reporting', kind: 'stack', section: 'work',
-      title: 'Fund Reporting', sub: 'NBP Funds internship, 2026', color: '#1fa596',
-      pos: [28, -112], r: 11, labelY: 18,
-      cover: '<g fill="currentColor"><rect x="48" y="70" width="18" height="36" rx="2"/><rect x="74" y="54" width="18" height="52" rx="2"/><rect x="100" y="62" width="18" height="44" rx="2"/><rect x="126" y="34" width="18" height="72" rx="2"/></g><polyline points="50,52 82,34 108,44 150,14" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>',
-      summary: 'Python automation for an asset-management team’s weekly fund-performance reports.',
-      meta: [['Role', 'Asset Management Intern'], ['Company', 'NBP Fund Management Limited'], ['When', 'June to August 2026'], ['Built with', 'Python, Excel, Bloomberg Terminal']],
-      body: `<p>Over the summer I supported the investments team with equity research and portfolio analytics across eight mutual-fund products managing $120M in assets.</p>
-             <p>I also wrote Python scripts that automated five weekly fund-performance reports, cutting the manual time spent on them by about 70%.</p>`,
-      tags: ['Finance', 'Automation', 'Portfolio analytics']
+      cover: '<path d="M10,78 C30,66 50,66 70,78 C90,90 110,90 130,78 C150,66 170,66 190,78 L190,112 L10,112 Z" fill="currentColor" opacity=".35"/><g fill="currentColor"><path d="M52,14 C52,14 38,34 38,44 A14,14 0 0 0 66,44 C66,34 52,14 52,14 Z"/><rect x="104" y="40" width="12" height="30" rx="3"/><rect x="122" y="26" width="12" height="44" rx="3"/><rect x="140" y="12" width="12" height="58" rx="3"/></g>',
+      summary: 'A regression study, with three classmates, of whether rain raises E. coli at every Toronto beach by the same amount.',
+      meta: [['Course', 'STA302, Methods of Data Analysis I'], ['When', 'Fall 2026'], ['Team', '4 students'], ['Methods', 'Linear regression, model selection, diagnostics']],
+      body: `<p>Toronto Public Health closes a beach when E. coli passes 100 per 100 mL, but lab results take more than 18 hours. We asked which weather and water conditions go with high E. coli, and whether rain affects every beach equally.</p>
+             <p>Using 1,573 beach-days at 10 supervised beaches from the City’s open data, we fit a log-linear regression with a rain × beach interaction, picked the final model from 4 candidates with stepwise AIC/BIC and partial F-tests, and checked it with residual plots, Cook’s distance, DFFITS and VIF.</p>
+             <p>River-mouth beaches reacted most: each extra 10 mm of rain went with 64% more E. coli at Marie Curtis, against 6% less at Gibraltar Point, and after more than 15 mm river-mouth beaches averaged over four times the unsafe level. Rain on the day (+42%) and murky water (+64%) raised E. coli everywhere.</p>`,
+      tags: ['Linear regression', 'Model selection', 'Regression diagnostics', 'Public health', 'Open data']
     },
     {
       id: 'leadership', kind: 'observatory', section: 'lab', heading: 'Leadership',
@@ -147,38 +137,43 @@ export const CONTENT = {
       { title: 'Education', entries: [
         { title: 'University of Toronto, St. George', right: 'Toronto, ON',
           sub: 'Bachelor of Science, Specialist in Statistical Science: Theory and Methods', subRight: 'Expected May 2028',
-          bullets: ['Relevant Coursework: Probability, Mathematical Statistics, Linear Algebra, Multivariable Calculus, Computer Science',
-                    'Research interests: uncertainty quantification, probabilistic forecasting, conformal prediction, efficient machine learning'] }
+          bullets: ['<strong>Relevant Coursework:</strong> Regression Analysis, Probability, Mathematical Statistics, Linear Algebra, Calculus'] }
       ] },
       { title: 'Research & Projects', entries: [
         { title: 'GridCast — Probabilistic Electricity Price Forecasting', tech: 'Python, LightGBM, Azure', right: 'Oct 2026 – Present',
-          bullets: ['Pre-registered a four-question study of Ontario’s May 2025 electricity market redesign: hypotheses, splits, metrics and decision rules were fixed before any model saw data.',
-                    'Forecast the next day’s 24 hourly prices as 21 calibrated quantiles (LightGBM quantile regression + conformalized quantile regression); on a pre-registered 392-day test year, 10–23% lower CRPS than LEAR, SARIMAX and naive baselines (Holm-adjusted p < 0.001), 90% coverage 90.1%, and 38% lower error than the grid operator’s own forecast.',
-                    'Live at <a href="https://gridcast.muhammadmemon.ca" target="_blank" rel="noopener">gridcast.muhammadmemon.ca</a>: 52 consecutive daily forecasts issued before the 10:00 bid deadline and scored out of sample (90% coverage 89.5%), on a leakage-tested pipeline over 13,000+ market reports.',
-                    'Showed with placebo-calibrated structural-break tests (48 placebo dates) that the redesign roughly tripled within-day price volatility, while the rise in average price stayed within normal year-to-year variation.'] },
-        { title: 'Energy Efficiency in Machine Learning', tech: 'PyTorch, Quantization, Pruning', right: '2025 – Present',
-          bullets: ['Benchmarked compute and energy trade-offs across 6 model architectures as a research contributor, identifying configurations that cut training energy by ~30%.',
-                    'Profiled PyTorch training runs and applied quantization and pruning, reducing inference cost by ~40% with under 2% accuracy loss.'] },
-        { title: 'ReportBack TO — Cited QA over Council Records', tech: 'Postgres, pgvector', right: 'Nov 2026 – Present',
-          bullets: ['Building a retrieval system that links Toronto City Council’s report-back directives to the staff reports that answered them (hybrid search, reranking, citation-graph linking, evaluation sets).'] }
+          bullets: ['Beat LEAR, SARIMAX and persistence by <strong>10–23% CRPS</strong> on a <strong>392-day</strong> pre-registered test (p < 0.001).',
+                    'Cut error <strong>38%</strong> vs. the grid operator’s own forecast, with <strong>90.1%</strong> coverage and <strong>22–35% narrower</strong> intervals.',
+                    'Shipped a live Azure pipeline over <strong>13,000+</strong> reports: <strong>52/52</strong> forecasts before the bid deadline, <strong>89.5%</strong> coverage.',
+                    'Showed Ontario’s 2025 market redesign <strong>tripled</strong> intraday volatility, beyond all <strong>48</strong> placebo dates (p = 0.02).'] },
+        { title: 'E. coli Across Toronto Beaches — Research Poster', tech: 'Regression, team of 4', right: 'Sep 2026 – Dec 2026',
+          bullets: ['Modelled <strong>1,573</strong> beach-days at <strong>10</strong> Toronto beaches with log-linear regression and a rain × beach interaction.',
+                    'Found river mouths react most: <strong>+64%</strong> E. coli per 10 mm of rain at Marie Curtis vs. <strong>−6%</strong> at Gibraltar Point.',
+                    'Selected the model from <strong>4</strong> candidates via stepwise AIC/BIC and partial F-tests, with full influence diagnostics.'] },
+        { title: 'ReportBack TO — Cited QA over Council Records', tech: 'Python, Postgres, pgvector', right: 'Nov 2026 – Present',
+          bullets: ['Ingested <strong>4,395</strong> directives, <strong>2,818</strong> staff reports (<strong>23,561</strong> sections) and <strong>46,815</strong> votes into Postgres.',
+                    'Built a <strong>7,940</strong>-edge citation graph at <strong>99%</strong> precision that recovers <strong>95%</strong> of ground-truth report links.'] },
+        { title: 'Lectra — 2nd of 30+ Teams, EmberHacks 2025', tech: 'Python, Gemini API, OCR', right: '2025',
+          bullets: ['Built a multimodal lecture-notes app in <strong>24 hours</strong> (<strong>~92%</strong> transcription accuracy), placing <strong>2nd of 30+</strong> teams.'] }
       ] },
       { title: 'Experience & Leadership', entries: [
-        { title: 'Asset Management Intern', right: 'Jun 2026 – Aug 2026',
-          sub: 'NBP Funds (NBP Fund Management Limited)',
-          bullets: ['Supported equity research and portfolio analytics across 8 mutual funds ($120M AUM) using Bloomberg Terminal and Excel.',
-                    'Built Python scripts that automated fund-performance reporting, cutting manual reporting time by ~70% across 5 weekly reports.'] },
         { title: 'Finance & Internal Operations Director', right: 'Sep 2026 – Present',
           sub: 'University of Toronto Machine Intelligence Student Team (UTMIST)', subRight: 'Toronto, ON',
-          bullets: ['Run the budget and operations for one of U of T’s largest AI/ML student groups (150+ volunteers, 10+ ML project teams).'] },
-        { title: 'Hackathon and Student Council Organizer', right: 'Sep 2025 – Present',
-          sub: 'DeerHacks (UTM MCSS); Computer Science Student Council', subRight: 'Toronto, ON',
-          bullets: ['Organize a 36-hour, 300-hacker hackathon and ran logistics for 12+ technical workshops reaching 400+ students.'] }
+          bullets: ['Manage budget, records and funding applications for a <strong>150+</strong>-volunteer AI/ML club across <strong>8</strong> departments.',
+                    'Run procurement and task tracking that keep a conference, hackathons and <strong>10+</strong> ML project teams on schedule.'] },
+        { title: 'Associate Organizer', right: 'Sep 2026 – Present',
+          sub: 'DeerHacks, University of Toronto Mississauga', subRight: 'Mississauga, ON',
+          bullets: ['Help run UTM’s largest hackathon: <strong>36 hours</strong>, <strong>300+</strong> hackers selected from <strong>600+</strong> applicants.'] },
+        { title: 'Logistics Coordinator', right: 'Sep 2025 – Apr 2026',
+          sub: 'U of T Computer Science Student Council', subRight: 'Toronto, ON',
+          bullets: ['Kept <strong>95%</strong> of <strong>12+</strong> workshops for <strong>400+</strong> students on schedule by coordinating <strong>3</strong> teams.'] },
+        { title: 'Founder', right: '2024',
+          sub: 'CodeCipher (non-profit)',
+          bullets: ['Taught <strong>100+</strong> high-school students at <strong>4</strong> schools; <strong>90%</strong> of <strong>80+</strong> surveyed reported stronger coding skills.'] }
       ] },
       { title: 'Technical Skills', rows: [
-        ['Statistics', 'probabilistic forecasting, quantile regression, conformal prediction, time series, Diebold–Mariano and bootstrap tests'],
-        ['Machine Learning', 'PyTorch, scikit-learn, LightGBM, Transformers & LLMs, RAG, quantization and pruning'],
-        ['Languages & Tools', 'Python, R, SQL, C++, Java, JavaScript; pandas, statsmodels, DuckDB, Docker, Git, Azure, AWS'],
-        ['Awards', '2nd of 30+ teams, EmberHacks 2025 (Lectra, a multimodal lecture-notes pipeline built in 24 hours)']
+        ['Statistics', 'regression and model selection, quantile regression, conformal prediction, time series, hypothesis testing'],
+        ['Machine Learning', 'PyTorch, scikit-learn, LightGBM, Optuna, Transformers & LLMs, RAG, hybrid search'],
+        ['Languages & Tools', 'Python, R, SQL, C++, Java, JavaScript; pandas, statsmodels, DuckDB, Postgres, pgvector, Docker, Git, Azure, AWS']
       ] }
     ]
   },
@@ -192,9 +187,8 @@ export const CONTENT = {
       { id: 'home', line: 'Ahoy, and welcome aboard! I’ll show you round Muhammad’s islands. He studies statistics at U of T and builds ML tools.' },
       { id: 'about', line: 'The Cabin: the man himself. Statistical Science at the University of Toronto, graduating in 2028.' },
       { id: 'leadership', line: 'The Observatory! He helps run UTMIST, one of U of T’s biggest AI clubs, and the DeerHacks hackathon.' },
-      { id: 'fund-reporting', line: 'A summer at NBP Funds, where his Python scripts cut weekly reporting time by about 70%.' },
       { id: 'gridcast', line: 'GridCast! His pre-registered research forecasts tomorrow’s Ontario power prices every morning, then checks itself against the real ones.' },
-      { id: 'efficient-ml', line: 'Leaner Models: research on training ML with less energy. About 30% less, in fact.' },
+      { id: 'beaches', line: 'Beach Water: a regression study of E. coli at 10 Toronto beaches. After heavy rain, steer clear of the river mouths!' },
       { id: 'lectra', line: 'Lectra! Built in 24 hours, 2nd of 30+ teams at EmberHacks. Lectures in, accessible notes out.' },
       { id: 'resume', line: 'The Logbook has the whole voyage on one page, with a PDF to take with you.' },
       { id: 'contact', line: 'Last stop: the Signal Tower. Internship, research or a hackathon team in mind? Send a signal!' }

@@ -90,8 +90,7 @@
       {University of Toronto, St. George}{Toronto, ON}
       {Bachelor of Science, Specialist in Statistical Science: Theory and Methods}{Expected May 2028}
       \resumeItemListStart
-        \resumeItem{\textbf{Relevant Coursework:} Probability, Mathematical Statistics, Linear Algebra, Multivariable Calculus, Computer Science}
-        \resumeItem{\textbf{Research interests:} uncertainty quantification, probabilistic forecasting, conformal prediction, efficient machine learning}
+        \resumeItem{\textbf{Relevant Coursework:} Regression Analysis, Probability, Mathematical Statistics, Linear Algebra, Calculus}
       \resumeItemListEnd
   \resumeSubHeadingListEnd
 
@@ -101,21 +100,28 @@
       \resumeProjectHeading
           {\textbf{GridCast --- Probabilistic Electricity Price Forecasting} $|$ \emph{Python, LightGBM, Azure}}{Oct 2026 -- Present}
           \resumeItemListStart
-            \resumeItem{\textbf{Pre-registered} a four-question study of Ontario's May 2025 electricity market redesign: hypotheses, splits, metrics and decision rules were fixed before any model saw data.}
-            \resumeItem{Forecast the next day's 24 hourly prices as 21 calibrated quantiles (LightGBM quantile regression + conformalized quantile regression); on a pre-registered 392-day test year, \textbf{10--23\% lower CRPS} than LEAR, SARIMAX and naive baselines (Holm-adjusted $p < 0.001$), 90\% coverage 90.1\%, and 38\% lower error than the grid operator's own forecast.}
-            \resumeItem{Live at \href{https://gridcast.muhammadmemon.ca}{\underline{gridcast.muhammadmemon.ca}}: 52 consecutive daily forecasts issued before the 10:00 bid deadline and scored out of sample (90\% coverage 89.5\%), on a leakage-tested pipeline over 13,000+ market reports.}
-            \resumeItem{Showed with placebo-calibrated structural-break tests (48 placebo dates) that the redesign roughly \textbf{tripled within-day price volatility}, while the rise in average price stayed within normal year-to-year variation.}
+            \resumeItem{Beat LEAR, SARIMAX and persistence by \textbf{10--23\% CRPS} on a \textbf{392-day} pre-registered test ($p < 0.001$).}
+            \resumeItem{Cut error \textbf{38\%} vs.\ the grid operator's own forecast, with \textbf{90.1\%} coverage and \textbf{22--35\% narrower} intervals.}
+            \resumeItem{Shipped a live Azure pipeline over \textbf{13,000+} reports: \textbf{52/52} forecasts before the bid deadline, \textbf{89.5\%} coverage.}
+            \resumeItem{Showed Ontario's 2025 market redesign \textbf{tripled} intraday volatility, beyond all \textbf{48} placebo dates ($p = 0.02$).}
           \resumeItemListEnd
       \resumeProjectHeading
-          {\textbf{Energy Efficiency in Machine Learning} $|$ \emph{PyTorch, Quantization, Pruning}}{2025 -- Present}
+          {\textbf{E.\ coli Across Toronto Beaches --- Research Poster} $|$ \emph{Regression, team of 4}}{Sep 2026 -- Dec 2026}
           \resumeItemListStart
-            \resumeItem{Benchmarked compute and energy trade-offs across 6 model architectures as a research contributor, identifying configurations that cut training energy by $\sim$30\%.}
-            \resumeItem{Profiled PyTorch training runs and applied quantization and pruning, reducing inference cost by $\sim$40\% with under 2\% accuracy loss.}
+            \resumeItem{Modelled \textbf{1,573} beach-days at \textbf{10} Toronto beaches with log-linear regression and a rain $\times$ beach interaction.}
+            \resumeItem{Found river mouths react most: \textbf{+64\%} \emph{E.\ coli} per 10 mm of rain at Marie Curtis vs.\ \textbf{$-$6\%} at Gibraltar Point.}
+            \resumeItem{Selected the model from \textbf{4} candidates via stepwise AIC/BIC and partial $F$-tests, with full influence diagnostics.}
           \resumeItemListEnd
       \resumeProjectHeading
-          {\textbf{ReportBack TO --- Cited QA over Council Records} $|$ \emph{Postgres, pgvector}}{Nov 2026 -- Present}
+          {\textbf{ReportBack TO --- Cited QA over Council Records} $|$ \emph{Python, Postgres, pgvector}}{Nov 2026 -- Present}
           \resumeItemListStart
-            \resumeItem{Building a retrieval system that links Toronto City Council's report-back directives to the staff reports that answered them (hybrid search, reranking, citation-graph linking, evaluation sets).}
+            \resumeItem{Ingested \textbf{4,395} directives, \textbf{2,818} staff reports (\textbf{23,561} sections) and \textbf{46,815} votes into Postgres.}
+            \resumeItem{Built a \textbf{7,940}-edge citation graph at \textbf{99\%} precision that recovers \textbf{95\%} of ground-truth report links.}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\textbf{Lectra --- 2nd of 30+ Teams, EmberHacks 2025} $|$ \emph{Python, Gemini API, OCR}}{2025}
+          \resumeItemListStart
+            \resumeItem{Built a multimodal lecture-notes app in \textbf{24 hours} (\textbf{$\sim$92\%} transcription accuracy), placing \textbf{2nd of 30+} teams.}
           \resumeItemListEnd
     \resumeSubHeadingListEnd
 
@@ -124,25 +130,32 @@
   \resumeSubHeadingListStart
 
     \resumeSubheading
-      {Asset Management Intern}{Jun 2026 -- Aug 2026}
-      {NBP Funds (NBP Fund Management Limited)}{}
-      \resumeItemListStart
-        \resumeItem{Supported equity research and portfolio analytics across 8 mutual funds (\$120M AUM) using Bloomberg Terminal and Excel.}
-        \resumeItem{Built Python scripts that automated fund-performance reporting, cutting manual reporting time by $\sim$70\% across 5 weekly reports.}
-      \resumeItemListEnd
-
-    \resumeSubheading
       {Finance \& Internal Operations Director}{Sep 2026 -- Present}
       {University of Toronto Machine Intelligence Student Team (UTMIST)}{Toronto, ON}
       \resumeItemListStart
-        \resumeItem{Run the budget and operations for one of U of T's largest AI/ML student groups (150+ volunteers, 10+ ML project teams).}
+        \resumeItem{Manage budget, records and funding applications for a \textbf{150+}-volunteer AI/ML club across \textbf{8} departments.}
+        \resumeItem{Run procurement and task tracking that keep a conference, hackathons and \textbf{10+} ML project teams on schedule.}
       \resumeItemListEnd
 
     \resumeSubheading
-      {Hackathon and Student Council Organizer}{Sep 2025 -- Present}
-      {DeerHacks (UTM MCSS); Computer Science Student Council}{Toronto, ON}
+      {Associate Organizer}{Sep 2026 -- Present}
+      {DeerHacks, University of Toronto Mississauga}{Mississauga, ON}
       \resumeItemListStart
-        \resumeItem{Organize a 36-hour, 300-hacker hackathon and ran logistics for 12+ technical workshops reaching 400+ students.}
+        \resumeItem{Help run UTM's largest hackathon: \textbf{36 hours}, \textbf{300+} hackers selected from \textbf{600+} applicants.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Logistics Coordinator}{Sep 2025 -- Apr 2026}
+      {U of T Computer Science Student Council}{Toronto, ON}
+      \resumeItemListStart
+        \resumeItem{Kept \textbf{95\%} of \textbf{12+} workshops for \textbf{400+} students on schedule by coordinating \textbf{3} teams.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Founder}{2024}
+      {CodeCipher (non-profit)}{}
+      \resumeItemListStart
+        \resumeItem{Taught \textbf{100+} high-school students at \textbf{4} schools; \textbf{90\%} of \textbf{80+} surveyed reported stronger coding skills.}
       \resumeItemListEnd
 
   \resumeSubHeadingListEnd
@@ -151,10 +164,9 @@
 \section{Technical Skills}
  \begin{itemize}[leftmargin=0.15in, label={}]
     \small{\item{
-     \textbf{Statistics}{: probabilistic forecasting, quantile regression, conformal prediction, time series, Diebold--Mariano and bootstrap tests} \\
-     \textbf{Machine Learning}{: PyTorch, scikit-learn, LightGBM, Transformers \& LLMs, RAG, quantization and pruning} \\
-     \textbf{Languages \& Tools}{: Python, R, SQL, C++, Java, JavaScript; pandas, statsmodels, DuckDB, Docker, Git, Azure, AWS} \\
-     \textbf{Awards}{: 2nd of 30+ teams, EmberHacks 2025 (Lectra, a multimodal lecture-notes pipeline built in 24 hours)}
+     \textbf{Statistics}{: regression and model selection, quantile regression, conformal prediction, time series, hypothesis testing} \\
+     \textbf{Machine Learning}{: PyTorch, scikit-learn, LightGBM, Optuna, Transformers \& LLMs, RAG, hybrid search} \\
+     \textbf{Languages \& Tools}{: Python, R, SQL, C++, Java, JavaScript; pandas, statsmodels, DuckDB, Postgres, pgvector, Docker, Git, Azure, AWS}
     }}
  \end{itemize}
 
