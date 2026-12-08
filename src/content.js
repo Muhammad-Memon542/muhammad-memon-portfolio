@@ -151,29 +151,35 @@ export const CONTENT = {
                     'Selected the model from <strong>4</strong> candidates via stepwise AIC/BIC and partial F-tests, with full influence diagnostics.'] },
         { title: 'ReportBack TO — Cited QA over Council Records', tech: 'Python, Postgres, pgvector', right: 'Nov 2026 – Present',
           bullets: ['Ingested <strong>4,395</strong> directives, <strong>2,818</strong> staff reports (<strong>23,561</strong> sections) and <strong>46,815</strong> votes into Postgres.',
-                    'Built a <strong>7,940</strong>-edge citation graph at <strong>99%</strong> precision that recovers <strong>95%</strong> of ground-truth report links.'] },
+                    'Built a <strong>7,940</strong>-edge citation graph at <strong>99%</strong> precision that recovers <strong>95%</strong> of ground-truth report links.',
+                    'Crawled <strong>2,898</strong> agenda items and <strong>4,134</strong> Council considerations at a polite <strong>1</strong> request/second.'] },
         { title: 'Lectra — 2nd of 30+ Teams, EmberHacks 2025', tech: 'Python, Gemini API, OCR', right: '2025',
           bullets: ['Built a multimodal lecture-notes app in <strong>24 hours</strong> (<strong>~92%</strong> transcription accuracy), placing <strong>2nd of 30+</strong> teams.'] }
       ] },
       { title: 'Experience & Leadership', entries: [
         { title: 'Finance & Internal Operations Director', right: 'Sep 2026 – Present',
           sub: 'University of Toronto Machine Intelligence Student Team (UTMIST)', subRight: 'Toronto, ON',
-          bullets: ['Manage budget, records and funding applications for a <strong>150+</strong>-volunteer AI/ML club across <strong>8</strong> departments.',
-                    'Run procurement and task tracking that keep a conference, hackathons and <strong>10+</strong> ML project teams on schedule.'] },
+          bullets: ['Manage the budget, financial records and University funding applications for a <strong>150+</strong>-volunteer AI/ML club.',
+                    'Oversee procurement and reimbursements across <strong>8</strong> departments, from the annual AI conference to hackathons.',
+                    'Run task tracking that keeps <strong>10+</strong> ML project teams and <strong>8</strong> departments on schedule.'] },
         { title: 'Associate Organizer', right: 'Sep 2026 – Present',
           sub: 'DeerHacks, University of Toronto Mississauga', subRight: 'Mississauga, ON',
-          bullets: ['Help run UTM’s largest hackathon: <strong>36 hours</strong>, <strong>300+</strong> hackers selected from <strong>600+</strong> applicants.'] },
+          bullets: ['Help run UTM’s largest hackathon: <strong>36 hours</strong>, <strong>300+</strong> hackers selected from <strong>600+</strong> applicants (~<strong>1 in 2</strong> admitted).',
+                    'Support logistics, technical workshops and sponsor coordination for <strong>300+</strong> participants.'] },
         { title: 'Logistics Coordinator', right: 'Sep 2025 – Apr 2026',
           sub: 'U of T Computer Science Student Council', subRight: 'Toronto, ON',
-          bullets: ['Kept <strong>95%</strong> of <strong>12+</strong> workshops for <strong>400+</strong> students on schedule by coordinating <strong>3</strong> teams.'] },
+          bullets: ['Coordinated <strong>12+</strong> technical workshops and events reaching <strong>400+</strong> students.',
+                    'Kept <strong>95%</strong> of events on schedule by aligning timelines, approvals and purchasing across <strong>3</strong> teams.'] },
         { title: 'Founder', right: '2024',
           sub: 'CodeCipher (non-profit)',
-          bullets: ['Taught <strong>100+</strong> high-school students at <strong>4</strong> schools; <strong>90%</strong> of <strong>80+</strong> surveyed reported stronger coding skills.'] }
+          bullets: ['Founded a non-profit teaching coding to <strong>100+</strong> high-school students across <strong>4</strong> schools.',
+                    'Designed a <strong>3</strong>-tier curriculum (beginner to advanced); <strong>90%</strong> of <strong>80+</strong> surveyed reported stronger skills and confidence.'] }
       ] },
       { title: 'Technical Skills', rows: [
         ['Statistics', 'regression and model selection, quantile regression, conformal prediction, time series, hypothesis testing'],
-        ['Machine Learning', 'PyTorch, scikit-learn, LightGBM, Optuna, Transformers & LLMs, RAG, hybrid search'],
-        ['Languages & Tools', 'Python, R, SQL, C++, Java, JavaScript; pandas, statsmodels, DuckDB, Postgres, pgvector, Docker, Git, Azure, AWS']
+        ['Machine Learning', 'PyTorch, scikit-learn, LightGBM, Optuna, Transformers & LLMs, RAG'],
+        ['Languages & Tools', 'Python, R, SQL, C++, Java, JavaScript; pandas, statsmodels, DuckDB, Postgres, pgvector, Docker, Git, Azure, AWS'],
+        ['Interests', 'chess, badminton, weightlifting, video games']
       ] }
     ]
   },
