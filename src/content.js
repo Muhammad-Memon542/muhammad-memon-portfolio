@@ -97,7 +97,7 @@ export const CONTENT = {
       pos: [-98, -72], r: 10, labelY: 14,
       summary: 'The student teams and communities I help run outside class.',
       body: `<ul>
-               <li><strong>UTMIST, Finance &amp; Internal Operations Director</strong> (Sep 2026 to now). I built the $50K+ budget for all 13 departments of one of U of T’s largest AI/ML student organizations, with 150+ volunteers, and automated it so every department’s budget feeds a master budget that updates itself. I also handle financial records, University funding applications, procurement and reimbursements, so the AI conference, hackathons and 10+ ML project teams stay on track.</li>
+               <li><strong>UTMIST, Finance &amp; Internal Operations Director</strong> (Sep 2026 to now). I built the $50K+ budget for all 13 departments of one of U of T’s largest AI/ML student organizations, with 150+ volunteers, and automated it in Excel so every department’s budget feeds a master budget that updates itself. I also handle financial records, University funding applications, procurement and reimbursements, so the AI conference, hackathons and 10+ ML project teams stay on track.</li>
                <li><strong>DeerHacks, Associate</strong> (Sep 2026 to now). I help organize UTM’s largest annual hackathon, 36 hours with 300+ hackers selected from 600+ applicants, supporting logistics, workshops and sponsor coordination.</li>
                <li><strong>U of T Computer Science Student Council, Logistics Coordinator</strong> (Sep 2025 to Apr 2026). I coordinated 12+ workshops and events reaching 400+ students and aligned timelines, approvals and purchasing across three teams, keeping 95% of events on schedule.</li>
                <li><strong>CodeCipher, Founder</strong> (2024). I started a non-profit teaching coding to 100+ high-school students across 4 schools, with a three-tier curriculum from beginner to advanced. 90% of 80+ participants reported better coding skills and confidence.</li>
@@ -160,7 +160,7 @@ export const CONTENT = {
         { title: 'Finance & Internal Operations Director', right: 'Sep 2026 – Present',
           sub: 'University of Toronto Machine Intelligence Student Team (UTMIST)', subRight: 'Toronto, ON',
           bullets: ['Built the <strong>$50K+</strong> budget for all <strong>13</strong> departments of a <strong>150+</strong>-volunteer AI/ML club, from conference to hackathons.',
-                    'Automated all <strong>13</strong> department budgets to feed a self-updating master budget, ending manual merging.',
+                    'Automated budgeting in <strong>Excel</strong>: all <strong>13</strong> department budgets now feed a self-updating master budget.',
                     'Oversee procurement, reimbursements and University funding applications for <strong>10+</strong> ML project teams.'] },
         { title: 'Associate Organizer', right: 'Sep 2026 – Present',
           sub: 'DeerHacks, University of Toronto Mississauga', subRight: 'Mississauga, ON',
@@ -178,7 +178,7 @@ export const CONTENT = {
       { title: 'Technical Skills', rows: [
         ['Statistics', 'regression and model selection, quantile regression, conformal prediction, time series, hypothesis testing'],
         ['Machine Learning', 'PyTorch, scikit-learn, LightGBM, Optuna, Transformers & LLMs, RAG'],
-        ['Languages & Tools', 'Python, R, SQL, C++, Java, JavaScript; pandas, statsmodels, DuckDB, Postgres, pgvector, Docker, Git, Azure, AWS'],
+        ['Languages & Tools', 'Python, R, SQL, C++, Java, JavaScript; pandas, statsmodels, DuckDB, Postgres, pgvector, Excel, Docker, Git, Azure, AWS'],
         ['Interests', 'chess, badminton, weightlifting, video games']
       ] }
     ]
