@@ -12,17 +12,18 @@
 export const CONTENT = {
   name: 'Muhammad Memon',
   role: 'Statistics & machine learning',
-  tagline: 'I study statistics at the University of Toronto and build machine-learning tools. Sail between the islands to see what I’ve been working on.',
+  tagline: 'I study statistics at the University of Toronto and research probabilistic forecasting. Sail between the islands to see what I’ve been working on.',
   islands: [
     {
       id: 'home', kind: 'lighthouse', section: 'home',
       title: 'Home Harbor', sub: 'Start here', color: '#d7263d',
       pos: [0, 0], r: 13, pier: Math.PI / 2, labelY: 23,
-      summary: 'Hi, I’m Muhammad. I study Statistical Science at the University of Toronto and build ML tools, from hackathon prototypes to research on making models cheaper to run.',
+      summary: 'Hi, I’m Muhammad. I study Statistical Science at the University of Toronto and research probabilistic forecasting and uncertainty quantification. I’m looking for a summer 2027 research position.',
       body: `<p>Every island holds one chapter: my resume, a bit about me, four things I’ve built, the teams I help run, and a signal tower for getting in touch.</p>
              <p>Sail close to an island and go ashore to read it, or click an island’s name and the boat will take you there. Four bottles are drifting somewhere out at sea, each with a note inside.</p>
              <p>Short on time? Take the guided tour and the lookout will sail you round every island.</p>`,
-      actions: ['tour', 'resume']
+      actions: ['tour', 'resume'],
+      links: [{ label: 'Research page', href: '/research/' }]
     },
     {
       id: 'resume', kind: 'logbook', section: 'resume',
@@ -46,13 +47,15 @@ export const CONTENT = {
       title: 'GridCast', sub: 'Machine-learning price forecasting', color: '#2a78d6',
       pos: [110, -150], r: 12, labelY: 24,
       cover: '<path d="M14,70 C40,64 56,40 82,44 C108,48 112,20 136,16 C160,12 172,34 188,30 L188,74 C172,80 160,62 136,66 C112,70 108,86 82,84 C56,82 40,96 14,92 Z" fill="currentColor" opacity=".35"/><polyline points="14,81 48,70 82,64 112,46 136,41 162,50 188,52" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><g fill="currentColor"><circle cx="82" cy="64" r="6"/><circle cx="136" cy="41" r="6"/></g>',
-      summary: 'A machine-learning system that predicts tomorrow’s hourly Ontario electricity prices every morning, with a calibrated range around each one, then scores itself against the real prices.',
-      meta: [['Started', 'October 2026'], ['Methods', 'Quantile regression, gradient boosting, time-series analysis'], ['Built with', 'Python, pandas, LightGBM, scikit-learn, statsmodels, DuckDB']],
+      summary: 'A pre-registered research project that forecasts tomorrow’s hourly Ontario electricity prices every morning, with a calibrated range around each one, then scores itself against the real prices.',
+      meta: [['Started', 'October 2026'], ['Methods', 'Quantile regression, conformal prediction, structural-break tests'], ['Built with', 'Python, pandas, LightGBM, scikit-learn, statsmodels, DuckDB']],
       body: `<p>I built the whole pipeline. A Python collector on an Azure Linux server pulls the grid operator’s public market reports every hour, and over 13,000 raw files are parsed and validated into 12 tables with pandas and Pandera, then analysed with DuckDB SQL. From those I engineer point-in-time features (lagged prices, demand, generation, holidays and weather forecasts for eight Ontario cities), with automated tests that stop the model seeing anything published after forecast time.</p>
-             <p>The model is LightGBM gradient-boosted quantile regression, tuned with Optuna and calibrated with conformal prediction, which predicts 21 quantiles for each of the next day’s 24 hours. In a rolling-origin backtest on held-out months it beat LASSO regression (scikit-learn), SARIMAX (statsmodels) and naive baselines: about 26% better than reusing yesterday’s prices, with 90% ranges that caught about 90% of actual prices. A new forecast is published every morning before the 10:00 a.m. bid deadline and scored once real prices are out.</p>`,
+             <p>The model is LightGBM gradient-boosted quantile regression, tuned with Optuna and calibrated with conformalized quantile regression, which predicts 21 quantiles for each of the next day’s 24 hours. On the validation months it scored 16–26% better (CRPS) than SARIMAX, LEAR and reusing yesterday’s prices, significant after Diebold–Mariano tests, with 90% ranges that caught 89.8% of actual prices. Since October a new forecast has been published every morning before the 10:00 a.m. bid deadline: over the first 52 days, its 90% ranges caught 89.5% of real prices.</p>
+             <p>The study was pre-registered before any model saw data. Its first finding: Ontario’s May 2025 market redesign didn’t shift average prices beyond normal year-to-year swings, but within-day volatility rose more than at any of 48 placebo dates.</p>`,
       tags: ['Machine learning', 'Quantile regression', 'Time-series forecasting', 'Data analysis', 'Statistical testing', 'LightGBM', 'scikit-learn', 'pandas', 'DuckDB'],
       links: [
         { label: 'View the project', href: 'https://gridcast.muhammadmemon.ca' },
+        { label: 'Technical report (PDF)', href: '/assets/GridCast_Technical_Report.pdf' },
         { label: 'Source on GitHub', href: 'https://github.com/Muhammad-Memon542/GridCast' }
       ]
     },
@@ -114,11 +117,12 @@ export const CONTENT = {
       id: 'contact', kind: 'tower', section: 'contact',
       title: 'Signal Tower', sub: 'Get in touch', color: '#e0b400',
       pos: [-24, 150], r: 10, labelY: 22,
-      summary: 'Internships, research, or a hackathon team that needs one more? My inbox is open.',
+      summary: 'I’m looking for a summer 2027 research position in statistics or machine learning. Internships, research, or a hackathon team that needs one more? My inbox is open.',
       body: `<p>Email is the quickest way to reach me, and I’m also on LinkedIn and GitHub. My resume is in the Logbook if you’d like the full picture.</p>`,
       actions: ['resume'],
       links: [
         { label: 'muhammadmemon542@gmail.com', href: 'mailto:muhammadmemon542@gmail.com' },
+        { label: 'Research page', href: '/research/' },
         { label: 'LinkedIn', href: 'https://www.linkedin.com/in/muhammad-memon22' },
         { label: 'GitHub', href: 'https://github.com/Muhammad-Memon542' }
       ]
@@ -135,49 +139,46 @@ export const CONTENT = {
     filename: 'Muhammad_Memon_Resume.pdf',
     contact: [
       { label: 'muhammadmemon542@gmail.com', href: 'mailto:muhammadmemon542@gmail.com' },
-      { label: 'linkedin.com/in/muhammad-memon22', href: 'https://www.linkedin.com/in/muhammad-memon22' },
-      { label: 'github.com/Muhammad-Memon542', href: 'https://github.com/Muhammad-Memon542' }
+      { label: 'muhammadmemon.ca', href: 'https://muhammadmemon.ca' },
+      { label: 'github.com/Muhammad-Memon542', href: 'https://github.com/Muhammad-Memon542' },
+      { label: 'linkedin.com/in/muhammad-memon22', href: 'https://www.linkedin.com/in/muhammad-memon22' }
     ],
     sections: [
       { title: 'Education', entries: [
         { title: 'University of Toronto, St. George', right: 'Toronto, ON',
           sub: 'Bachelor of Science, Specialist in Statistical Science: Theory and Methods', subRight: 'Expected May 2028',
-          bullets: ['Relevant Coursework: Probability, Mathematical Statistics, Linear Algebra, Multivariable Calculus, Computer Science'] }
+          bullets: ['Relevant Coursework: Probability, Mathematical Statistics, Linear Algebra, Multivariable Calculus, Computer Science',
+                    'Research interests: uncertainty quantification, probabilistic forecasting, conformal prediction, efficient machine learning'] }
       ] },
-      { title: 'Experience & Leadership', entries: [
-        { title: 'Finance & Internal Operations Director', right: 'Sep 2026 – Present',
-          sub: 'University of Toronto Machine Intelligence Student Team (UTMIST)', subRight: 'Toronto, ON',
-          bullets: ['Manage the operating budget, financial records, and University funding applications for one of U of T’s largest AI/ML student organizations (8 departments, 150+ volunteers).',
-                    'Oversee internal operations, including procurement, reimbursements, and cross-department task tracking, to keep flagship initiatives such as an AI conference, hackathons, and 10+ ML project teams on schedule.'] },
-        { title: 'Associate', right: 'Sep 2026 – Present',
-          sub: 'DeerHacks Hackathon, UTM Mathematics & Computational Sciences Society (MCSS)', subRight: 'Mississauga, ON',
-          bullets: ['Support the organizing team for DeerHacks, UTM’s largest annual hackathon (300+ hackers selected from 600+ applicants over 36 hours), assisting with event logistics, workshops, and sponsor coordination.'] },
-        { title: 'Asset Management Intern', right: 'Jun 2026 – Aug 2026',
-          sub: 'NBP Funds (NBP Fund Management Limited)',
-          bullets: ['Supported the investments team with equity research and portfolio analytics across 8 mutual-fund products managing $120M in AUM using Bloomberg Terminal and Excel.',
-                    'Built Python scripts that automated fund-performance reporting, cutting manual reporting time by ~70% across 5 weekly reports.'] },
-        { title: 'Logistics Coordinator', right: 'Sep 2025 – Apr 2026',
-          sub: 'Computer Science Student Council, University of Toronto', subRight: 'Toronto, ON',
-          bullets: ['Coordinated end-to-end logistics for 12+ technical workshops and community events reaching 400+ students across two terms, delivering event plans and staffing schedules for each.',
-                    'Aligned timelines, approvals, and purchasing across 3 teams (Programming, Finance, Marketing), keeping 95% of events on schedule.'] }
-      ] },
-      { title: 'Projects', entries: [
-        { title: 'GridCast — ML Price Forecasting', tech: 'Python, LightGBM, scikit-learn, DuckDB', right: 'Oct 2026 – Present',
-          bullets: ['Built an ML system that forecasts Ontario’s 24 hourly day-ahead electricity prices every morning as calibrated distributions (LightGBM quantile regression, conformal prediction); live at <a href="https://gridcast.muhammadmemon.ca" target="_blank" rel="noopener">gridcast.muhammadmemon.ca</a>.',
-                    'Engineered a leakage-safe pipeline (pandas, Pandera, DuckDB) over 13,000+ market reports on Azure; beat LASSO, SARIMAX and naive baselines in backtests (~26% lower CRPS; 90% intervals cover 89.8%).'] },
-        { title: 'Lectra — AI-Powered Lecture Companion', tech: 'Python, Gemini API, OCR', right: '2nd Place, EmberHacks 2025',
-          bullets: ['Engineered a multimodal AI pipeline (transcription, OCR, Gemini) converting lecture audio and board images into accessibility-formatted notes with ~92% transcription accuracy.',
-                    'Shipped an end-to-end prototype in 24 hours; placed 2nd of 30+ teams for solving a real accessibility gap.'] },
+      { title: 'Research & Projects', entries: [
+        { title: 'GridCast — Probabilistic Electricity Price Forecasting', tech: 'Python, LightGBM, Azure', right: 'Oct 2026 – Present',
+          bullets: ['Pre-registered a four-question study of Ontario’s May 2025 electricity market redesign: hypotheses, splits, metrics and decision rules were fixed before any model saw data.',
+                    'Forecast the next day’s 24 hourly prices as 21 calibrated quantiles (LightGBM quantile regression + conformalized quantile regression); 16–26% lower CRPS than SARIMAX, LEAR and naive baselines on validation (Diebold–Mariano, Holm-adjusted p < 0.001), with 90% intervals covering 89.8%.',
+                    'Live at <a href="https://gridcast.muhammadmemon.ca" target="_blank" rel="noopener">gridcast.muhammadmemon.ca</a>: 52 consecutive daily forecasts issued before the 10:00 bid deadline and scored out of sample (90% coverage 89.5%), on a leakage-tested pipeline over 13,000+ market reports.',
+                    'Showed with placebo-calibrated structural-break tests (48 placebo dates) that the redesign roughly tripled within-day price volatility, while the rise in average price stayed within normal year-to-year variation.'] },
         { title: 'Energy Efficiency in Machine Learning', tech: 'PyTorch, Quantization, Pruning', right: '2025 – Present',
           bullets: ['Benchmarked compute and energy trade-offs across 6 model architectures as a research contributor, identifying configurations that cut training energy by ~30%.',
-                    'Profiled PyTorch training runs and applied quantization and pruning, reducing inference cost by ~40% with under 2% accuracy loss.'] }
+                    'Profiled PyTorch training runs and applied quantization and pruning, reducing inference cost by ~40% with under 2% accuracy loss.'] },
+        { title: 'ReportBack TO — Cited QA over Council Records', tech: 'Postgres, pgvector', right: 'Nov 2026 – Present',
+          bullets: ['Building a retrieval system that links Toronto City Council’s report-back directives to the staff reports that answered them (hybrid search, reranking, citation-graph linking, evaluation sets).'] }
+      ] },
+      { title: 'Experience & Leadership', entries: [
+        { title: 'Asset Management Intern', right: 'Jun 2026 – Aug 2026',
+          sub: 'NBP Funds (NBP Fund Management Limited)',
+          bullets: ['Supported equity research and portfolio analytics across 8 mutual funds ($120M AUM) using Bloomberg Terminal and Excel.',
+                    'Built Python scripts that automated fund-performance reporting, cutting manual reporting time by ~70% across 5 weekly reports.'] },
+        { title: 'Finance & Internal Operations Director', right: 'Sep 2026 – Present',
+          sub: 'University of Toronto Machine Intelligence Student Team (UTMIST)', subRight: 'Toronto, ON',
+          bullets: ['Run the budget and operations for one of U of T’s largest AI/ML student groups (150+ volunteers, 10+ ML project teams).'] },
+        { title: 'Hackathon and Student Council Organizer', right: 'Sep 2025 – Present',
+          sub: 'DeerHacks (UTM MCSS); Computer Science Student Council', subRight: 'Toronto, ON',
+          bullets: ['Organize a 36-hour, 300-hacker hackathon and ran logistics for 12+ technical workshops reaching 400+ students.'] }
       ] },
       { title: 'Technical Skills', rows: [
-        ['Languages', 'Python, R, C++, Java, JavaScript, SQL, HTML/CSS'],
-        ['Machine Learning & AI', 'PyTorch, scikit-learn, LightGBM, Transformers & LLMs, RAG, OCR pipelines'],
-        ['Statistics & Data Analysis', 'Regression, time-series forecasting, hypothesis testing, statsmodels, pandas, DuckDB'],
-        ['Tools & Cloud', 'Docker, AWS, Azure, Google Cloud, Git, Bloomberg Terminal'],
-        ['Interests', 'Chess, Badminton, Weightlifting, Video Games']
+        ['Statistics', 'probabilistic forecasting, quantile regression, conformal prediction, time series, Diebold–Mariano and bootstrap tests'],
+        ['Machine Learning', 'PyTorch, scikit-learn, LightGBM, Transformers & LLMs, RAG, quantization and pruning'],
+        ['Languages & Tools', 'Python, R, SQL, C++, Java, JavaScript; pandas, statsmodels, DuckDB, Docker, Git, Azure, AWS'],
+        ['Awards', '2nd of 30+ teams, EmberHacks 2025 (Lectra, a multimodal lecture-notes pipeline built in 24 hours)']
       ] }
     ]
   },
@@ -192,7 +193,7 @@ export const CONTENT = {
       { id: 'about', line: 'The Cabin: the man himself. Statistical Science at the University of Toronto, graduating in 2028.' },
       { id: 'leadership', line: 'The Observatory! He helps run UTMIST, one of U of T’s biggest AI clubs, and the DeerHacks hackathon.' },
       { id: 'fund-reporting', line: 'A summer at NBP Funds, where his Python scripts cut weekly reporting time by about 70%.' },
-      { id: 'gridcast', line: 'GridCast! His machine-learning model predicts tomorrow’s Ontario power prices every morning, then checks itself against the real ones.' },
+      { id: 'gridcast', line: 'GridCast! His pre-registered research forecasts tomorrow’s Ontario power prices every morning, then checks itself against the real ones.' },
       { id: 'efficient-ml', line: 'Leaner Models: research on training ML with less energy. About 30% less, in fact.' },
       { id: 'lectra', line: 'Lectra! Built in 24 hours, 2nd of 30+ teams at EmberHacks. Lectures in, accessible notes out.' },
       { id: 'resume', line: 'The Logbook has the whole voyage on one page, with a PDF to take with you.' },

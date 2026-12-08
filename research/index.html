@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light dark" />
+<title>Research &mdash; Muhammad Memon</title>
+<meta name="description" content="Research by Muhammad Memon, Statistical Science student at the University of Toronto: probabilistic forecasting, conformal prediction and uncertainty quantification." />
+<link rel="canonical" href="https://muhammadmemon.ca/research/" />
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Big+Shoulders+Display:wght@700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{--bg:#eef3ee;--card:#dfe9e3;--ink:#0f2a3a;--muted:#4b6673;--line:rgba(15,42,58,.16);--accent:#d7263d;--signal:#f5c518;
+    --display:'Big Shoulders Display','Arial Narrow',sans-serif;--body:'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+  @media (prefers-color-scheme: dark){:root{--bg:#0f2331;--card:#183445;--ink:#e4eef0;--muted:#9bb2ba;--line:rgba(228,238,240,.16);--accent:#ff5a6a}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body)}
+  main{max-width:760px;margin:0 auto;padding:40px clamp(20px,5vw,40px) 80px}
+  a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:3px}
+  a:hover{text-decoration-thickness:2px}
+  .back{font-size:15px;color:var(--muted)}
+  h1{font-family:var(--display);font-weight:800;font-size:clamp(52px,10vw,88px);line-height:.88;margin:26px 0 10px}
+  .role{font-size:19px;color:var(--muted);margin:0 0 18px}
+  .links{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;padding:0;list-style:none}
+  .links a{display:inline-block;padding:7px 14px;border:1.5px solid var(--ink);border-radius:999px;text-decoration:none;font-size:15px;font-weight:700}
+  .links a.primary{background:var(--ink);color:var(--bg)}
+  .status{background:var(--card);border-left:4px solid var(--signal);padding:10px 16px;border-radius:6px;margin:22px 0 0;font-size:16px}
+  h2{font-family:var(--display);font-weight:800;font-size:36px;line-height:1;margin:54px 0 12px;padding-top:18px;border-top:3px solid var(--ink)}
+  h3{font-size:20px;margin:28px 0 4px}
+  .meta{color:var(--muted);font-size:15px;margin:0 0 10px}
+  ul.tight{padding-left:20px;margin:8px 0}
+  ul.tight li{margin:4px 0}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+  .stat{background:var(--card);border-radius:10px;padding:12px 14px}
+  .stat b{display:block;font-family:var(--display);font-size:34px;line-height:1}
+  .stat span{font-size:14px;color:var(--muted)}
+  footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="/">&larr; Back to the 3D portfolio</a>
+  <h1>Muhammad Memon</h1>
+  <p class="role">Statistical Science specialist, University of Toronto (B.Sc. expected May 2028). I work on probabilistic forecasting and uncertainty quantification: making a model say how sure it is, and checking that it's right about that.</p>
+  <ul class="links">
+    <li><a class="primary" href="/assets/Muhammad_Memon_Resume.pdf">Resume (PDF)</a></li>
+    <li><a href="/assets/GridCast_Technical_Report.pdf">GridCast report (PDF)</a></li>
+    <li><a href="mailto:muhammadmemon542@gmail.com">Email</a></li>
+    <li><a href="https://github.com/Muhammad-Memon542">GitHub</a></li>
+    <li><a href="https://www.linkedin.com/in/muhammad-memon22">LinkedIn</a></li>
+  </ul>
+  <p class="status"><strong>Looking for a summer 2027 research position</strong> (May to August), in statistics or machine learning. Eligible for NSERC USRA.</p>
+
+  <h2>Research interests</h2>
+  <ul class="tight">
+    <li>Probabilistic forecasting and proper scoring rules</li>
+    <li>Conformal prediction and calibration under temporal dependence and distribution shift</li>
+    <li>Structural change and extreme values in time series</li>
+    <li>Making machine learning cheaper to train and run</li>
+  </ul>
+
+  <h2>Projects</h2>
+
+  <h3><a href="https://gridcast.muhammadmemon.ca">GridCast: forecasting Ontario's redesigned electricity market</a></h3>
+  <p class="meta">Independent research, Oct 2026 to now &middot; <a href="/assets/GridCast_Technical_Report.pdf">technical report</a> &middot; <a href="https://github.com/Muhammad-Memon542/GridCast">code</a> &middot; <a href="https://github.com/Muhammad-Memon542/GridCast/blob/main/PREREGISTRATION.md">pre-registration</a> &middot; <a href="https://github.com/Muhammad-Memon542/GridCast-forecasts">live forecast log</a></p>
+  <p>Ontario moved to a day-ahead electricity market on 1 May 2025. GridCast is a pre-registered study of that market: its research questions, data splits, metrics and decision rules were fixed and hashed before any model saw data. It forecasts the next day's 24 hourly prices as 21 quantiles, with LightGBM quantile regression calibrated by rolling conformalized quantile regression, and publishes a forecast every morning before the 10:00 bid deadline.</p>
+  <div class="stats">
+    <div class="stat"><b>16&ndash;26%</b><span>lower CRPS than SARIMAX, LEAR and naive baselines (validation)</span></div>
+    <div class="stat"><b>89.8%</b><span>coverage of 90% intervals on validation</span></div>
+    <div class="stat"><b>52</b><span>consecutive live forecasts, 89.5% coverage</span></div>
+  </div>
+  <p>A placebo-calibrated structural-break analysis found that the redesign did not shift the price level by more than ordinary year-to-year variation, but within-day volatility rose more than at any of 48 placebo dates (calibrated p = 0.02). Test-window results stay sealed until the model configurations are frozen.</p>
+
+  <h3>Energy efficiency in machine learning</h3>
+  <p class="meta">Research contributor, 2025 to now &middot; PyTorch, quantization, pruning</p>
+  <p>Benchmarked compute and energy trade-offs across six model architectures, finding configurations that cut training energy by about 30%. Quantization and pruning cut inference cost by about 40% with under 2% accuracy loss.</p>
+
+  <h3><a href="https://github.com/Muhammad-Memon542/reportback-ai">ReportBack TO</a></h3>
+  <p class="meta">In progress, Nov 2026 to now &middot; Python, Postgres, pgvector</p>
+  <p>A retrieval system that links Toronto City Council's report-back directives to the staff reports that answered them, with cited answers and evaluation sets.</p>
+
+  <h2>Background</h2>
+  <ul class="tight">
+    <li>Asset Management Intern, NBP Funds (summer 2026): portfolio analytics and Python reporting automation</li>
+    <li>Finance &amp; Internal Operations Director, UTMIST, U of T's machine intelligence student team (2026 to now)</li>
+    <li>2nd of 30+ teams, EmberHacks 2025</li>
+  </ul>
+
+  <footer>Muhammad Memon &middot; <a href="mailto:muhammadmemon542@gmail.com">muhammadmemon542@gmail.com</a> &middot; Updated December 2026 &middot; <a href="/">The 3D version of this site</a></footer>
+</main>
+</body>
+</html>

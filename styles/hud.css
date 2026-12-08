@@ -12,6 +12,7 @@ body.is-intro .hud button,body.is-intro .hud canvas{pointer-events:none}
 .brand-role{margin:4px 0 12px;color:#fff;font-size:15px;text-shadow:0 1px 10px rgba(6,28,42,.6)}
 .hud-actions{display:flex;flex-wrap:wrap;gap:8px}
 .chipbtn{border:0;background:var(--glass);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700;box-shadow:var(--shadow)}
+a.chipbtn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 .chipbtn:hover{background:var(--chart)}
 .chipbtn-primary{background:var(--signal);color:var(--signal-ink)}
 .skyswitch{display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--glass);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:var(--shadow)}
