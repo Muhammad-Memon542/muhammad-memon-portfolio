@@ -44,7 +44,7 @@ export const CONTENT = {
       tags: ['Python', 'R', 'SQL', 'C++', 'Java', 'JavaScript', 'PyTorch', 'pandas', 'scikit-learn', 'LightGBM', 'statsmodels', 'DuckDB', 'Transformers & LLMs', 'RAG', 'OCR pipelines', 'Postgres', 'pgvector', 'Docker', 'AWS', 'Google Cloud', 'Git']
     },
     {
-      id: 'gridcast', kind: 'turbine', section: 'work',
+      id: 'gridcast', kind: 'turbine', section: 'work', live: true,
       title: 'GridCast', sub: 'Machine-learning price forecasting', color: '#2a78d6',
       pos: [110, -150], r: 12, labelY: 24,
       cover: '<path d="M14,70 C40,64 56,40 82,44 C108,48 112,20 136,16 C160,12 172,34 188,30 L188,74 C172,80 160,62 136,66 C112,70 108,86 82,84 C56,82 40,96 14,92 Z" fill="currentColor" opacity=".35"/><polyline points="14,81 48,70 82,64 112,46 136,41 162,50 188,52" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><g fill="currentColor"><circle cx="82" cy="64" r="6"/><circle cx="136" cy="41" r="6"/></g>',
@@ -135,10 +135,10 @@ export const CONTENT = {
     }
   ],
   bottles: [
-    { pos: [46, 34], note: 'Chess, badminton, weightlifting and video games. That’s where the rest of my week goes.' },
-    { pos: [-136, -8], note: 'Lectra went from nothing to a working, prize-winning prototype inside a single 24-hour hackathon.' },
+    { pos: [46, 34], note: 'Off-duty log: chess (aggressive openings), badminton (aggressive smashes), lifting (aggressively average) and video games.' },
+    { pos: [-136, -8], note: 'Lectra went from a blank laptop to a prize-winning prototype in 24 hours. Sleep was not in the training data.' },
     { pos: [166, 22], note: 'Not a single image file out here. The boat and two of the landmarks were modelled in Blender by script, and everything else is generated as the page loads.' },
-    { pos: [-52, -152], note: 'DeerHacks picks 300+ hackers from over 600 applicants. If you’re one of them, come say hi.' }
+    { pos: [-52, -152], note: 'DeerHacks picks 300+ hackers from over 600 applicants. If you’re one of them, come say hi. Bring snacks.' }
   ],
   /* The resume shown in the Logbook. The downloadable PDF lives in /assets (filename below). */
   resume: {
@@ -223,6 +223,26 @@ export const CONTENT = {
   },
   /* Credit line at the foot of the plain page. */
   colophon: { text: 'Built with Three.js and plain JavaScript, plus a few models scripted in Blender. No framework, no image files.', label: 'Read this site’s source on GitHub', href: 'https://github.com/Muhammad-Memon542/muhammad-memon-portfolio' },
+  /* Small jokes for small moments. Each list plays in order, once. */
+  fun: {
+    radio: 'https://raw.githubusercontent.com/Muhammad-Memon542/GridCast-forecasts/main/latest.json',
+    radioSignoff: 'Calibrated, not clairvoyant.',
+    horn: [
+      '<strong>HOOOONK.</strong>The gulls have filed a noise complaint.',
+      '<strong>HOOOONK.</strong>Still nobody on the other boats. Statistically, there are no other boats.',
+      '<strong>HOOOONK.</strong>Okay, okay. The horn works. Press H whenever you need to feel heard.'
+    ],
+    buoy: [
+      '<strong>Bonk.</strong>That buoy was well outside your 90% prediction interval.',
+      '<strong>Bonk.</strong>One collision. Not statistically significant. Probably.',
+      '<strong>Bonk.</strong>That’s an outlier you can’t just drop from the data.',
+      '<strong>Bonk.</strong>Sample size of buoys hit: growing. Effect on the buoys: none.',
+      '<strong>Bonk.</strong>Even LightGBM needed 25 tries to get it right.'
+    ],
+    duck: '<strong>Quack.</strong>A rubber duck, all the way out here. It’s been debugging alone for weeks.',
+    konami: '<strong>Cheat code accepted.</strong>+30 lives. Statistical power unchanged.',
+    away: 'Come back aboard! · Muhammad Memon'
+  },
   allBottles: 'That’s all four. Thorough people make the best collaborators, so come say hi at the Signal Tower.',
-  allIslands: 'You’ve visited every island. Thanks for sailing all the way through.'
+  allIslands: 'A 100% sample, which beats most surveys. Thanks for sailing all the way through.'
 };

@@ -105,12 +105,54 @@ function linksHTML(d) {
   return parts.length ? `<div class="links">${parts.join('')}</div>` : '';
 }
 
+/* ---------- the ship's radio: tomorrow's real GridCast forecast ----------
+   Fetched once from the public forecast log. If the network says no, every caller simply
+   gets null and the radio stays quiet: nothing on the site depends on it. */
+let livePromise = null;
+function liveForecast() {
+  if (livePromise) return livePromise;
+  const url = CONTENT.fun && CONTENT.fun.radio;
+  if (!url || !window.fetch) return (livePromise = Promise.resolve(null));
+  livePromise = fetch(url, { cache: 'no-store' })
+    .then(r => (r.ok ? r.json() : null))
+    .then(d => {
+      if (!d || !Array.isArray(d.hours) || !d.hours.length) return null;
+      const lv = d.quantile_levels, at = (q) => lv.findIndex(x => Math.abs(x - q) < 1e-9);
+      const i50 = at(0.5), i05 = at(0.05), i95 = at(0.95);
+      if (i50 < 0 || i05 < 0 || i95 < 0) return null;
+      const hrs = d.hours.map(h => ({ he: h.hour_ending, med: h.quantiles[i50], lo: h.quantiles[i05], hi: h.quantiles[i95] }));
+      const mean = (k) => hrs.reduce((t, h) => t + h[k], 0) / hrs.length;
+      const peak = hrs.reduce((a, b) => (b.med > a.med ? b : a));
+      const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Toronto' });
+      const tomorrow = new Date(Date.now() + 864e5).toLocaleDateString('en-CA', { timeZone: 'America/Toronto' });
+      const nice = new Date(d.target_day + 'T12:00:00Z').toLocaleDateString('en-CA', { weekday: 'long', month: 'short', day: 'numeric', timeZone: 'UTC' });
+      const when = d.target_day === tomorrow ? 'Tomorrow' : d.target_day === today ? 'Today' : nice;
+      return { when, nice, avg: mean('med'), lo: mean('lo'), hi: mean('hi'), peak };
+    })
+    .catch(() => null);
+  return livePromise;
+}
+const money = (v) => `$${Math.round(v)}`;
+const LIVE_HTML = `<div class="live" data-live-forecast><span class="live-dot" aria-hidden="true"></span><span>Tuning the ship’s radio…</span></div>`;
+function fillLive(root) {
+  const el = root && root.querySelector('[data-live-forecast]');
+  if (!el) return;
+  liveForecast().then((f) => {
+    if (!el.isConnected) return;
+    if (!f) { el.remove(); return; }
+    el.innerHTML = `<span class="live-dot" aria-hidden="true"></span><span><strong>Live from GridCast · ${f.when === f.nice ? f.nice : `${f.when}, ${f.nice}`}</strong>
+      Ontario’s day-ahead power price should average <b>${money(f.avg)}/MWh</b>, peaking near ${money(f.peak.med)} in the hour ending ${f.peak.he}:00.
+      The typical 90% range is ${money(f.lo)} to ${money(f.hi)}. <a href="https://gridcast.muhammadmemon.ca" target="_blank" rel="noopener">See every hour</a></span>`;
+  });
+}
+
 function panelHTML(d, stop) {
   return `<div class="pc" style="--c:${d.color}">
     ${stop ? `<p class="pc-tour">Guided tour · stop ${stop.n} of ${stop.of}</p>` : ''}
     <div class="pc-head"><span class="pennant"></span><div><h2 id="panel-title">${d.title}</h2><p class="sub">${d.sub}</p></div></div>
     ${d.section === 'work' ? coverHTML(d) : ''}
     <p class="lede">${d.summary}</p>
+    ${d.live ? LIVE_HTML : ''}
     ${metaHTML(d)}
     <div class="prose">${d.body || ''}</div>
     ${tagsHTML(d)}${linksHTML(d)}
@@ -128,11 +170,12 @@ function buildPlain(notice) {
     ${block('About', about)}
     <section class="p-sec"><h2>Projects and work</h2>
       ${sec('work').map(w => `<article class="p-work" style="--c:${w.color}">${coverHTML(w)}<div>
-        <h3>${w.title}</h3><p class="sub">${w.sub}</p><p class="lede">${w.summary}</p>${metaHTML(w)}<div class="prose">${w.body}</div>${linksHTML(w)}</div></article>`).join('')}
+        <h3>${w.title}</h3><p class="sub">${w.sub}</p><p class="lede">${w.summary}</p>${w.live ? LIVE_HTML : ''}${metaHTML(w)}<div class="prose">${w.body}</div>${linksHTML(w)}</div></article>`).join('')}
     </section>
     ${block(lab ? (lab.heading || 'Experiments') : '', lab)}
     ${block('Contact', contact)}
     ${CONTENT.colophon ? `<footer class="p-foot">${CONTENT.colophon.text} <a href="${CONTENT.colophon.href}" target="_blank" rel="noopener">${CONTENT.colophon.label}</a></footer>` : ''}`;
+  fillLive(ui.plainBody);
 }
 
 /* ---------- state + UI actions ---------- */
@@ -167,7 +210,10 @@ function markVisited(isl) {
   if (isl.el) isl.el.classList.add('visited');
   updateStats();
   if (islands.length) syncMapMarks();
-  if (state.visited.size === CONTENT.islands.length && !tour.active) toast(`<strong>Every island visited</strong>${CONTENT.allIslands}`, 5200);
+  if (state.visited.size === CONTENT.islands.length && !tour.active) {
+    toast(`<strong>Every island visited</strong>${CONTENT.allIslands}`, 5200);
+    celebrate(6);
+  }
 }
 /* `stop` ({ n, of }) is passed by the guided tour: it labels the panel, and shows the
    Logbook as a panel rather than jumping straight into the full-screen resume */
@@ -178,6 +224,7 @@ function openPanel(isl, stop) {
   if (!state.panel) back.panel = document.activeElement;
   state.panel = isl;
   ui.panelBody.innerHTML = panelHTML(isl.def, stop);
+  fillLive(ui.panelBody);
   ui.panel.classList.add('open');
   ui.panel.setAttribute('aria-hidden', 'false');
   document.body.classList.add('panel-open');
@@ -326,6 +373,7 @@ function start(opts) {
   if (document.activeElement) document.activeElement.blur();
   setTimeout(() => { ui.intro.hidden = true; }, 950);
   if (opts && opts.quiet) return;   /* the tour does its own explaining */
+  setTimeout(radioCheck, 14000);
   if (touchMode) toast('<strong>Push the wheel to sail</strong>Up goes forward, sideways turns. Or open the map in the top corner and tap an island.', 6500);
   else { ui.hint.classList.add('show'); setTimeout(() => ui.hint.classList.remove('show'), 11000); }
 }
@@ -632,9 +680,99 @@ const { floaters, buoys } = createFlotsam({
   const duck = floaters.find(f => f.kind === 'duck');
   if (duck) duck.onBump = () => {
     duck.onBump = null;
-    toast('<strong>Quack.</strong>Someone lost a bath toy all the way out here.', 5000);
+    toast(CONTENT.fun.duck, 5000);
   };
 }
+
+/* ---------- personality: horn, buoy jokes, radio, cheat code ---------- */
+const FUN = CONTENT.fun || {};
+
+/* A two-tone foghorn, synthesized on the spot: no audio files, and it only ever plays
+   because the visitor pressed H (or the touch Horn button). */
+let audioCtx = null, lastHonk = -9, honks = 0;
+function honk() {
+  if (state.mode === 'intro' || state.plain || state.resume) return;
+  const now = performance.now() / 1000;
+  if (now - lastHonk < 1.4) return;
+  lastHonk = now;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const t = audioCtx.currentTime, gain = audioCtx.createGain(), lp = audioCtx.createBiquadFilter();
+    lp.type = 'lowpass'; lp.frequency.value = 650; lp.Q.value = 3;
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(0.28, t + 0.07);
+    gain.gain.setValueAtTime(0.28, t + 0.8);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + 1.35);
+    lp.connect(gain); gain.connect(audioCtx.destination);
+    for (const f of [92.5, 116.5]) {
+      const o = audioCtx.createOscillator();
+      o.type = 'sawtooth';
+      o.frequency.setValueAtTime(f * 0.96, t); o.frequency.linearRampToValueAtTime(f, t + 0.15);
+      o.connect(lp); o.start(t); o.stop(t + 1.4);
+    }
+  } catch { /* no audio: the toast still lands */ }
+  if (!reduceMotion) state.shake = Math.max(state.shake, 0.22);
+  if (FUN.horn && honks < FUN.horn.length) toast(FUN.horn[honks++], 4800);
+}
+document.querySelectorAll('[data-honk]').forEach(b => b.addEventListener('click', honk));
+
+/* Bumping a navigation buoy earns a statistics joke: one each, in order, never spammy. */
+{
+  let next = 0, quiet = 0;
+  for (const f of floaters) if (f.kind === 'buoy') f.onBump = () => {
+    const now = performance.now();
+    if (!FUN.buoy || next >= FUN.buoy.length || now < quiet || tour.active) return;
+    quiet = now + 15000;
+    toast(FUN.buoy[next++], 4600);
+  };
+}
+
+/* A burst of fireworks around the boat */
+function celebrate(n = 6) {
+  if (reduceMotion) return;
+  for (let k = 0; k < n; k++) setTimeout(() => {
+    const a = k * 2.1 + Math.random(), r = 10 + Math.random() * 12;
+    const c = PALETTE_FW[(k * 3) % PALETTE_FW.length], c2 = PALETTE_FW[(k * 5 + 1) % PALETTE_FW.length];
+    fireworks.launch({ x: boat.x, y: 2, z: boat.z }, { x: boat.x + Math.cos(a) * r, y: 26 + Math.random() * 10, z: boat.z + Math.sin(a) * r },
+      [c, c2, '#ffffff'], { count: 150, speed: 15, size: 1.1, dur: 0.95 });
+  }, k * 380);
+}
+
+/* The radio comes on once, a while after setting sail, if nothing else is going on */
+let radioTries = 0;
+function radioCheck() {
+  if (state.panel || tour.active || state.plain || state.resume) { if (++radioTries < 6) setTimeout(radioCheck, 12000); return; }
+  liveForecast().then((f) => {
+    if (!f) return;
+    toast(`<strong>Ship’s radio, live from GridCast</strong>${f.when === f.nice ? `For ${f.nice}` : f.when}, Ontario power should average ${money(f.avg)}/MWh, peaking near ${money(f.peak.med)}. ${FUN.radioSignoff || ''}`, 8000);
+  });
+}
+
+/* ↑ ↑ ↓ ↓ ← → ← → B A */
+{
+  const code = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'KeyB', 'KeyA'];
+  let at = 0;
+  addEventListener('keydown', (e) => {
+    at = e.code === code[at] ? at + 1 : (e.code === code[0] ? 1 : 0);
+    if (at === code.length) {
+      at = 0;
+      if (state.mode === 'intro') return;
+      if (FUN.konami) toast(FUN.konami, 5200);
+      celebrate(9);
+    }
+  });
+}
+
+/* the tab title waves you back */
+{
+  const title = document.title;
+  document.addEventListener('visibilitychange', () => { document.title = document.hidden && FUN.away ? FUN.away : title; });
+}
+
+/* hello to anyone who opens the console */
+console.log('%c⛵ Ahoy! %cYou found the engine room. This archipelago is plain JavaScript and Three.js, with a few models scripted in Blender.\nSource: https://github.com/Muhammad-Memon542/muhammad-memon-portfolio · Say hi: muhammadmemon542@gmail.com',
+  'font:700 16px system-ui;color:#1d3b56', 'font:13px system-ui;color:#4a5b66');
 
 /* ---------- message bottles ---------- */
 const BOT = { body: new THREE.CylinderGeometry(0.35, 0.35, 1.1, 8), neck: new THREE.CylinderGeometry(0.15, 0.3, 0.5, 8), cork: new THREE.CylinderGeometry(0.14, 0.14, 0.25, 6), note: new THREE.CylinderGeometry(0.2, 0.2, 0.8, 6) };
@@ -757,6 +895,7 @@ addEventListener('keydown', (e) => {
   if (e.repeat || inControl || state.panel) return;
   if ((e.code === 'Enter' || e.code === 'NumpadEnter' || e.code === 'KeyE') && state.near && !state.auto) { e.preventDefault(); openPanel(state.near); }
   if (e.code === 'KeyR') respawn();
+  if (e.code === 'KeyH') honk();
 });
 addEventListener('keyup', (e) => keys.delete(e.code));
 addEventListener('blur', () => keys.clear());

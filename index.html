@@ -47,7 +47,7 @@
 <!-- Styles, in cascade order -->
 <link rel="stylesheet" href="styles/base.css?v=d423b47a74" />
 <link rel="stylesheet" href="styles/hud.css?v=7fcb2174db" />
-<link rel="stylesheet" href="styles/overlays.css?v=a404adf98c" />
+<link rel="stylesheet" href="styles/overlays.css?v=2ce9ffe476" />
 <link rel="stylesheet" href="styles/tour.css?v=e4070fa58f" />
 <link rel="stylesheet" href="styles/reader.css?v=e2ce2d5907" />
 <link rel="stylesheet" href="styles/responsive.css?v=c0f108aac7" />
@@ -60,7 +60,7 @@
 <script type="importmap">
 {
   "imports": {
-    "./src/content.js": "./src/content.js?v=eaaf24c63b",
+    "./src/content.js": "./src/content.js?v=0b08962194",
     "./src/scene/fireworks.js": "./src/scene/fireworks.js?v=b683fad907",
     "./src/scene/flotsam.js": "./src/scene/flotsam.js?v=d5e0f18c55",
     "./src/scene/lookout.js": "./src/scene/lookout.js?v=be33caaea9",
@@ -77,8 +77,8 @@
   }
 }
 </script>
-<link rel="modulepreload" href="src/main.js?v=de0da64e79" />
-<link rel="modulepreload" href="src/content.js?v=eaaf24c63b" />
+<link rel="modulepreload" href="src/main.js?v=3ff4c9371c" />
+<link rel="modulepreload" href="src/content.js?v=0b08962194" />
 <link rel="modulepreload" href="src/utils.js?v=104a2f64a1" />
 <link rel="modulepreload" href="src/scene/primitives.js?v=2ad7683cc5" />
 <link rel="modulepreload" href="src/scene/water.js?v=c0f911355e" />
@@ -130,6 +130,7 @@
       <button class="chipbtn" id="harbor-btn" type="button">Return to harbor</button>
       <button class="chipbtn" data-open-plain type="button">Read as a page</button>
       <a class="chipbtn" href="research/">Research</a>
+      <button class="chipbtn only-touch" data-honk type="button" aria-label="Sound the horn">Horn</button>
     </div>
   </div>
   <div class="hud-right">
@@ -195,7 +196,7 @@
   <div id="panel-body"></div>
 </aside>
 
-<div id="hint" class="hint"><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or arrow keys to sail, <kbd>Shift</kbd> for speed, <kbd>Enter</kbd> to go ashore. Or click an island on the map, or its name, to sail there on its own.</div>
+<div id="hint" class="hint"><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or arrow keys to sail, <kbd>Shift</kbd> for speed, <kbd>Enter</kbd> to go ashore, <kbd>H</kbd> for the horn. Or click an island on the map, or its name, to sail there on its own.</div>
 <div id="joystick" class="joystick" aria-hidden="true"><div class="knob" id="knob"></div></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
@@ -254,6 +255,6 @@
 <!-- Three.js r128 (MIT). Classic script: sets the global THREE before the module runs. -->
 <script src="vendor/three.min.js"></script>
 <!-- Application entry point (ES module). -->
-<script type="module" src="src/main.js?v=de0da64e79"></script>
+<script type="module" src="src/main.js?v=3ff4c9371c"></script>
 </body>
 </html>
