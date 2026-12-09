@@ -1228,7 +1228,7 @@ function updateAmbient(dt) {
   wildlife.update(time, splash, dt, state.mode === 'sail' ? boat : null);
   traffic.update(time, dt);
   if (!orcaSeen && state.mode === 'sail' && !tour.active) {
-    for (const w of wildlife.orcas) if (w.pod.curious && w.surfaced && Math.hypot(w.x - boat.x, w.z - boat.z) < 45) {
+    for (const w of wildlife.orcas) if (w.pod.curious && w.surfaced && Math.hypot(w.x - boat.x, w.z - boat.z) < 70) {
       orcaSeen = true; if (FUN.orcaSpotted) toast(FUN.orcaSpotted, 4500); break;
     }
   }
@@ -1389,6 +1389,7 @@ function buildMap() {
     <path class="sm-trail" d="" aria-hidden="true"/>
     <g aria-hidden="true">${buoys.map(() => '<circle class="sm-buoy" r="2.2"/>').join('')}</g>
     <g aria-hidden="true">${traffic.ships.map(() => '<path class="sm-ship" d="M0,-8.5 L4.8,5.8 L0,3.4 L-4.8,5.8 Z"/>').join('')}</g>
+    <g aria-hidden="true">${wildlife.orcaPods.map(() => '<path class="sm-orca" d="M-6,3 Q-1,2.2 1.5,-7 Q3,0 6,3 Z"/>').join('')}</g>
     ${isls}
     <g class="sm-boat" aria-hidden="true"><path d="M0,-10 L6.5,7 L0,3.5 L-6.5,7 Z"/></g>`;
   SM.groups = Array.from(ui.smap.querySelectorAll('.sm-isl'));
@@ -1396,6 +1397,7 @@ function buildMap() {
   SM.trail = ui.smap.querySelector('.sm-trail');
   SM.buoys = Array.from(ui.smap.querySelectorAll('.sm-buoy'));
   SM.ships = Array.from(ui.smap.querySelectorAll('.sm-ship'));
+  SM.orcas = Array.from(ui.smap.querySelectorAll('.sm-orca'));
   syncMapMarks();
 }
 function syncMapMarks() {
@@ -1433,6 +1435,7 @@ function updateScroll(dt) {
     SM.bt = 0;
     buoys.forEach((b, i) => { const el = SM.buoys[i]; if (el) { el.setAttribute('cx', r1(MX(b.x))); el.setAttribute('cy', r1(MY(b.z))); } });
     traffic.ships.forEach((s, i) => { const el = SM.ships && SM.ships[i]; if (el) el.setAttribute('transform', `translate(${r1(MX(s.x))} ${r1(MY(s.z))}) rotate(${r1(-s.h * 180 / Math.PI)})`); });
+    wildlife.orcaPods.forEach((p, i) => { const el = SM.orcas && SM.orcas[i]; if (el) el.setAttribute('transform', `translate(${r1(MX(p.cx))} ${r1(MY(p.cz))})`); });
   }
 }
 buildMap();

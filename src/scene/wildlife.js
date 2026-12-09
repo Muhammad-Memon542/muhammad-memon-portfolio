@@ -162,7 +162,10 @@ const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a
 function createOrcas(scene, rng, islands, avoid, pods) {
   const orcas = [], podList = [];
   for (let p = 0; p < pods; p++) {
-    const spot = findOpenWater(rng, islands, avoid, { inner: 60, outer: 185, spacing: 55, clearance: 34 });
+    /* the curious pod lives just off the harbour approach, so every visitor meets it */
+    const spot = p === 0
+      ? findOpenWater(rng, islands, avoid, { inner: 42, outer: 85, spacing: 30, clearance: 26 })
+      : findOpenWater(rng, islands, avoid, { inner: 75, outer: 175, spacing: 55, clearance: 34 });
     if (!spot) continue;
     avoid.push(spot);
     const pod = { hx: spot[0], hz: spot[1], cx: spot[0], cz: spot[1], curious: p === 0, cool: 0, close: 1, dir: rng() < 0.5 ? -1 : 1 };
@@ -188,7 +191,7 @@ function updateOrcas(o, islands, time, dt, onSplash, boat) {
   for (const pod of o.pods) {
     pod.cool = Math.max(0, pod.cool - dt);
     let tx = pod.hx, tz = pod.hz, want = 1;
-    if (pod.curious && boat && pod.cool <= 0 && Math.hypot(boat.x - pod.hx, boat.z - pod.hz) < 75) {
+    if (pod.curious && boat && pod.cool <= 0 && Math.hypot(boat.x - pod.hx, boat.z - pod.hz) < 110) {
       tx = boat.x; tz = boat.z;
       want = Math.hypot(boat.x - pod.cx, boat.z - pod.cz) < 12 ? 0.22 : 0.7;   /* tighten in for a look */
     }
@@ -213,13 +216,14 @@ function updateOrcas(o, islands, time, dt, onSplash, boat) {
       y = surface + Math.sin(k * Math.PI) * 5.2 * w.scale - 1.4;
       pitch = -Math.cos(k * Math.PI) * 0.95;
     } else {
-      const up = smooth(0, 0.07, cycle) * (1 - smooth(0.42, 0.52, cycle));
-      y = surface - 3.6 + up * 3.05;
-      pitch = cycle < 0.07 ? -0.22 : (cycle > 0.42 && cycle < 0.52 ? 0.28 : 0);
+      /* travelling: mostly at the surface, back and fin showing, with a short dive each cycle */
+      const up = smooth(0, 0.06, cycle) * (1 - smooth(0.74, 0.82, cycle));
+      y = surface - 3.4 + up * 2.85;
+      pitch = cycle < 0.06 ? -0.22 : (cycle > 0.74 && cycle < 0.82 ? 0.28 : 0);
     }
     const inAir = breach && y > surface;
     if (inAir !== w.inAir) { w.inAir = inAir; if (onSplash) onSplash(x, z, 7); }
-    const blowing = !breach && cycle > 0.07 && cycle < 0.12;
+    const blowing = !breach && cycle > 0.06 && cycle < 0.11;
     if (blowing && !w.up && onSplash) onSplash(x + Math.cos(w.a) * 0.1, z, 1.2);   /* the blow as it surfaces */
     w.up = blowing;
     w.x = x; w.z = z; w.y = y;
@@ -253,6 +257,7 @@ export function createWildlife({ scene, rng, orcaRng, islands, gullAnchors, avoi
     gulls,
     dolphins,
     orcas: orca.orcas,
+    orcaPods: orca.pods,
     update(time, onSplash, dt = 0, boat = null) {
       updateGulls(gulls, time);
       updateDolphins(dolphins, time, onSplash);

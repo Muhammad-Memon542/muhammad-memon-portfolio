@@ -49,7 +49,7 @@ const TIERS = {
     clouds: 8,
     wakePuffs: 60,
     dolphinPods: 2,
-    orcaPods: 1,
+    orcaPods: 2,
     ships: 2,
     flotsamRafts: 3,
     flotsamSingles: 4,
