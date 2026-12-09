@@ -1094,10 +1094,11 @@ function stepBoat(dt, inp) {
     if (!w.surfaced) continue;
     const dx = boat.x - w.x, dz = boat.z - w.z, d = Math.hypot(dx, dz), min = 1.5 * w.scale + BOAT_R;
     if (d < min && d > 1e-4) {
-      const ux = dx / d, uz = dz / d;
-      boat.x = w.x + ux * min; boat.z = w.z + uz * min;
-      boat.vx += ux * 5; boat.vz += uz * 5;
-      if (!reduceMotion) state.shake = Math.max(state.shake, 0.45);
+      /* a nudge, not a wall: ease the boat aside and give it a push the way the whale swims */
+      const ux = dx / d, uz = dz / d, over = min - d;
+      boat.x += ux * over * 0.5; boat.z += uz * over * 0.5;
+      boat.vx += (ux * 2.2 + Math.sin(w.h) * 1.4) * Math.min(1, over); boat.vz += (uz * 2.2 + Math.cos(w.h) * 1.4) * Math.min(1, over);
+      if (!reduceMotion) state.shake = Math.max(state.shake, 0.3);
       orcaBumped(w);
     }
   }
@@ -1435,7 +1436,7 @@ function updateScroll(dt) {
     SM.bt = 0;
     buoys.forEach((b, i) => { const el = SM.buoys[i]; if (el) { el.setAttribute('cx', r1(MX(b.x))); el.setAttribute('cy', r1(MY(b.z))); } });
     traffic.ships.forEach((s, i) => { const el = SM.ships && SM.ships[i]; if (el) el.setAttribute('transform', `translate(${r1(MX(s.x))} ${r1(MY(s.z))}) rotate(${r1(-s.h * 180 / Math.PI)})`); });
-    wildlife.orcaPods.forEach((p, i) => { const el = SM.orcas && SM.orcas[i]; if (el) el.setAttribute('transform', `translate(${r1(MX(p.cx))} ${r1(MY(p.cz))})`); });
+    wildlife.orcaPods.forEach((p, i) => { const el = SM.orcas && SM.orcas[i]; if (el) el.setAttribute('transform', `translate(${r1(MX(p.x))} ${r1(MY(p.z))})`); });
   }
 }
 buildMap();

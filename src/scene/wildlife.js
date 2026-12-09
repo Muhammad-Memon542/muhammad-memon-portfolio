@@ -168,7 +168,10 @@ function createOrcas(scene, rng, islands, avoid, pods) {
       : findOpenWater(rng, islands, avoid, { inner: 75, outer: 175, spacing: 55, clearance: 34 });
     if (!spot) continue;
     avoid.push(spot);
-    const pod = { hx: spot[0], hz: spot[1], cx: spot[0], cz: spot[1], curious: p === 0, cool: 0, close: 1, dir: rng() < 0.5 ? -1 : 1 };
+    const pod = {
+      hx: spot[0], hz: spot[1], x: spot[0], z: spot[1], h: rng() * TAU,
+      curious: p === 0, cool: 0, dir: rng() < 0.5 ? -1 : 1, orbit: rng() * TAU, chasing: false
+    };
     podList.push(pod);
     const count = p === 0 ? 3 : 2 + Math.floor(rng() * 2);
     for (let i = 0; i < count; i++) {
@@ -177,60 +180,103 @@ function createOrcas(scene, rng, islands, avoid, pods) {
       const scale = i === 0 ? 1.0 : 0.7 + rng() * 0.2;   /* a big lead whale, smaller pod-mates */
       g.scale.setScalar(scale);
       scene.add(g);
+      /* loose echelon: the lead in front, the others staggered back and to either side */
+      const side = i === 0 ? 0 : (i % 2 ? -1 : 1), back = i === 0 ? 0 : 5 + i * 3.5;
       orcas.push({
-        g, pod, scale, R: 12 + i * 4.5 + rng() * 3, a: rng() * TAU, sp: (0.06 + rng() * 0.03),
-        period: 10 + rng() * 4, offset: rng() * 12, breachEvery: i === 0 ? 3 : 0,
-        x: 0, z: 0, y: -5, surfaced: false, breaching: false, up: false, inAir: false
+        g, pod, scale, lead: i === 0,
+        ox: side * (4 + i * 1.5), oz: -back,
+        x: spot[0] + side * 4, z: spot[1] - back, h: pod.h, v: 4, turn: 0, roll: 0,
+        y: -3, vy: 0, airborne: false, pitch: 0,
+        period: 9 + rng() * 4, offset: rng() * 12, nextBreach: 12 + rng() * 20, beat: rng() * TAU,
+        surfaced: false, blew: false
       });
     }
   }
   return { orcas, pods: podList };
 }
 
+/* A pod "leader point" wanders a slow loop round home, or circles the boat when curious.
+   Each whale then steers, with a limited turn rate, toward its slot in the formation, so
+   it always swims the way it faces and every turn is a smooth arc. */
 function updateOrcas(o, islands, time, dt, onSplash, boat) {
+  if (dt <= 0) return;
+  const step = Math.min(dt, 1 / 20);
   for (const pod of o.pods) {
-    pod.cool = Math.max(0, pod.cool - dt);
-    let tx = pod.hx, tz = pod.hz, want = 1;
-    if (pod.curious && boat && pod.cool <= 0 && Math.hypot(boat.x - pod.hx, boat.z - pod.hz) < 110) {
-      tx = boat.x; tz = boat.z;
-      want = Math.hypot(boat.x - pod.cx, boat.z - pod.cz) < 12 ? 0.22 : 0.7;   /* tighten in for a look */
+    pod.cool = Math.max(0, pod.cool - step);
+    const near = pod.curious && boat && pod.cool <= 0 && Math.hypot(boat.x - pod.hx, boat.z - pod.hz) < 110;
+    pod.chasing = near;
+    let tx, tz;
+    if (near) {
+      /* swing round the boat in a wide, lazy circle, passing close alongside */
+      pod.orbit += 0.32 * pod.dir * step;
+      tx = boat.x + Math.cos(pod.orbit) * 9; tz = boat.z + Math.sin(pod.orbit) * 9;
+    } else {
+      pod.orbit += 0.06 * pod.dir * step;
+      tx = pod.hx + Math.cos(pod.orbit) * 26; tz = pod.hz + Math.sin(pod.orbit) * 26;
     }
-    const dx = tx - pod.cx, dz = tz - pod.cz, d = Math.hypot(dx, dz), step = Math.min(d, 6 * dt);
-    if (d > 1e-3) { pod.cx += dx / d * step; pod.cz += dz / d * step; }
-    pod.close += (want - pod.close) * Math.min(1, dt * 0.6);
+    const want = Math.atan2(tx - pod.x, tz - pod.z), dist = Math.hypot(tx - pod.x, tz - pod.z);
+    let dh = want - pod.h; dh = Math.atan2(Math.sin(dh), Math.cos(dh));
+    const tr = near ? 0.9 : 0.6;
+    pod.h += Math.max(-tr * step, Math.min(tr * step, dh * 1.5 * step));
+    const sp = near ? Math.min(11, 3 + dist * 0.4) : 3.6;
+    pod.x += Math.sin(pod.h) * sp * step; pod.z += Math.cos(pod.h) * sp * step;
     for (const isl of islands) {   /* never herd the pod over land */
-      const ex = pod.cx - isl.x, ez = pod.cz - isl.z, e = Math.hypot(ex, ez), m = isl.r + 14;
-      if (e < m && e > 1e-3) { pod.cx = isl.x + ex / e * m; pod.cz = isl.z + ez / e * m; }
+      const ex = pod.x - isl.x, ez = pod.z - isl.z, e = Math.hypot(ex, ez), m = isl.r + 12;
+      if (e < m && e > 1e-3) { pod.x = isl.x + ex / e * m; pod.z = isl.z + ez / e * m; }
     }
   }
+
   for (const w of o.orcas) {
-    const pod = w.pod, R = w.R * pod.close;
-    w.a += (w.sp * pod.dir * Math.max(1, 12 / Math.max(R, 3))) * dt;
-    const x = pod.cx + Math.cos(w.a) * R, z = pod.cz + Math.sin(w.a) * R;
-    const surface = waveH(x, z, time);
-    const tc = (time + w.offset) / w.period, n = Math.floor(tc), cycle = tc - n;
-    const breach = w.breachEvery > 0 && n % w.breachEvery === 0 && cycle < 0.24;
-    let y, pitch;
-    if (breach) {
-      const k = cycle / 0.24;
-      y = surface + Math.sin(k * Math.PI) * 5.2 * w.scale - 1.4;
-      pitch = -Math.cos(k * Math.PI) * 0.95;
-    } else {
-      /* travelling: mostly at the surface, back and fin showing, with a short dive each cycle */
-      const up = smooth(0, 0.06, cycle) * (1 - smooth(0.74, 0.82, cycle));
-      y = surface - 3.4 + up * 2.85;
-      pitch = cycle < 0.06 ? -0.22 : (cycle > 0.74 && cycle < 0.82 ? 0.28 : 0);
+    const pod = w.pod, c = Math.cos(pod.h), s = Math.sin(pod.h);
+    /* formation slot in the pod's own frame (x to starboard, z forward) */
+    let tx = pod.x + w.ox * c + w.oz * s, tz = pod.z - w.ox * s + w.oz * c;
+    /* steer: aim at the slot, plus a nudge away from any island close ahead */
+    let ax = tx - w.x, az = tz - w.z;
+    const dist = Math.hypot(ax, az) || 1;
+    ax /= dist; az /= dist;
+    for (const isl of islands) {
+      const ex = w.x - isl.x, ez = w.z - isl.z, e = Math.hypot(ex, ez), m = isl.r + 10;
+      if (e < m + 8) { const k = (m + 8 - e) / 8; ax += ex / e * k * 2; az += ez / e * k * 2; }
     }
-    const inAir = breach && y > surface;
-    if (inAir !== w.inAir) { w.inAir = inAir; if (onSplash) onSplash(x, z, 7); }
-    const blowing = !breach && cycle > 0.06 && cycle < 0.11;
-    if (blowing && !w.up && onSplash) onSplash(x + Math.cos(w.a) * 0.1, z, 1.2);   /* the blow as it surfaces */
-    w.up = blowing;
-    w.x = x; w.z = z; w.y = y;
-    w.surfaced = y > surface - 1.3;
-    w.g.position.set(x, y, z);
-    const tx = -Math.sin(w.a) * Math.sign(pod.dir), tz = Math.cos(w.a) * Math.sign(pod.dir);
-    w.g.rotation.set(pitch, Math.atan2(tx, tz), Math.sin(time * 0.8 + w.offset) * 0.06);
+    const want = Math.atan2(ax, az);
+    let dh = want - w.h; dh = Math.atan2(Math.sin(dh), Math.cos(dh));
+    const turn = Math.max(-0.75, Math.min(0.75, dh * 1.6));
+    w.turn += (turn - w.turn) * Math.min(1, step * 2.5);
+    w.h += w.turn * step;
+    /* speed: cruise, catch up when behind the slot, ease off when ahead */
+    const vt = Math.max(2.5, Math.min(pod.chasing ? 12 : 6.5, 3.2 + dist * 0.4));
+    w.v += (vt - w.v) * Math.min(1, step * 0.8);
+    w.x += Math.sin(w.h) * w.v * step; w.z += Math.cos(w.h) * w.v * step;
+
+    const surface = waveH(w.x, w.z, time);
+    if (w.airborne) {
+      /* a breach is a real jump: up out of the water, gravity brings it back */
+      w.vy -= 15 * step; w.y += w.vy * step;
+      if (w.y < surface - 0.6 && w.vy < 0) { w.airborne = false; if (onSplash) onSplash(w.x, w.z, 7.5); }
+    } else {
+      /* travel: up at the surface most of the cycle, then a short, shallow dive */
+      const cyc = ((time + w.offset) % w.period) / w.period;
+      const up = cyc < 0.72;
+      const target = up ? surface - 0.55 * w.scale : surface - 3.2;
+      const vyT = (target - w.y) * 1.6;
+      w.vy += (vyT - w.vy) * Math.min(1, step * 3);
+      w.y += w.vy * step;
+      if (up && !w.blew && w.y > surface - 1.0) { w.blew = true; if (onSplash) onSplash(w.x + Math.sin(w.h) * 2.5 * w.scale, w.z + Math.cos(w.h) * 2.5 * w.scale, 1.1); }
+      if (!up) w.blew = false;
+      /* the lead whale breaches now and then: from a dive, it drives up and leaps */
+      if (w.lead && time > w.nextBreach && !up && w.y < surface - 2) {
+        w.airborne = true; w.vy = 13; w.nextBreach = time + 22 + Math.random() * 18;
+        if (onSplash) onSplash(w.x, w.z, 7.5);
+      }
+    }
+    /* nose follows the actual climb or dive; bank into turns; a slow tail beat */
+    const pitchT = -Math.atan2(w.vy, Math.max(w.v, 2)) * (w.airborne ? 1 : 0.9);
+    w.pitch += (pitchT - w.pitch) * Math.min(1, step * (w.airborne ? 8 : 4));
+    w.roll += (-w.turn * 0.55 - w.roll) * Math.min(1, step * 3);
+    w.beat += step * (1.4 + w.v * 0.12);
+    w.g.position.set(w.x, w.y, w.z);
+    w.g.rotation.set(w.pitch + Math.sin(w.beat) * 0.03, w.h + Math.sin(w.beat * 0.5) * 0.03, w.roll);
+    w.surfaced = w.y > surface - 1.4 && !w.airborne;
   }
 }
 
