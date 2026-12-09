@@ -39,7 +39,7 @@ export const CONTENT = {
       summary: 'Specialist in Statistical Science: Theory and Methods at the University of Toronto, St. George.',
       meta: [['Studying', 'Statistical Science, Specialist'], ['School', 'University of Toronto'], ['Graduating', 'May 2028 (expected)'], ['Looking for', 'Summer 2027 research position'], ['Based in', 'Toronto']],
       body: `<p>My coursework covers regression analysis, probability, mathematical statistics, linear algebra and calculus. Outside class I put it to work: a forecasting system for Ontario electricity prices that beat the grid operator’s own forecast, a regression study of E. coli at Toronto’s beaches, a cited search tool over City Council records, and a lecture-notes app that placed 2nd at a hackathon.</p>
-             <p>I also run finance and operations for UTMIST, one of U of T’s largest AI clubs, where I built and automated a $50K+ budget across 13 departments.</p>
+             <p>I also run finance and operations for UTMIST, North America’s largest undergraduate ML club, where I built and automated a $50K+ budget across 13 departments.</p>
              <p>Away from the keyboard you’ll find me playing chess or badminton, lifting, or gaming.</p>`,
       tags: ['Python', 'R', 'SQL', 'C++', 'Java', 'JavaScript', 'PyTorch', 'pandas', 'scikit-learn', 'LightGBM', 'statsmodels', 'DuckDB', 'Transformers & LLMs', 'RAG', 'OCR pipelines', 'Postgres', 'pgvector', 'Docker', 'AWS', 'Google Cloud', 'Git']
     },
@@ -113,10 +113,10 @@ export const CONTENT = {
       pos: [-98, -72], r: 10, labelY: 14,
       summary: 'The student teams and communities I help run outside class.',
       body: `<ul>
-               <li><strong>UTMIST, Finance &amp; Internal Operations Director</strong> (Sep 2026 to now). I built the $50K+ budget for all 13 departments of one of U of T’s largest AI/ML student organizations, with 150+ volunteers, and automated it in Excel so every department’s budget feeds a master budget that updates itself. I also handle financial records, University funding applications, procurement and reimbursements, so the AI conference, hackathons and 10+ ML project teams stay on track.</li>
-               <li><strong>DeerHacks, Associate</strong> (Sep 2026 to now). I help organize UTM’s largest annual hackathon: 36 hours, with 300+ hackers selected from 600+ applicants. I support logistics, technical workshops and sponsor coordination.</li>
+               <li><strong>UTMIST, Finance &amp; Internal Operations Director</strong> (Sep 2026 to now). UTMIST calls itself North America’s largest undergraduate machine-learning club: 2,200+ members, 170+ executives and 24+ design teams. I built the $50K+ budget for all 13 of its departments and automated it in Excel, so every department’s budget feeds one master budget that updates itself. I also run procurement, reimbursements and University funding applications, so the annual ML conference, hackathons and design teams stay funded and on track.</li>
+               <li><strong>DeerHacks, Associate</strong> (Sep 2026 to now). I’m helping organize DeerHacks 2027, UTM’s premier hackathon. The 2026 edition brought 500+ hackers and 50+ projects to campus for 36 hours. I coordinate logistics, technical workshops and sponsor relations.</li>
+               <li><strong>GenAI Genesis, Media Outreach Director</strong> (Nov 2026 to now). I lead media outreach for Canada’s largest AI hackathon: Instagram, LinkedIn and press for the 2027 edition. The 2026 hackathon drew 800+ hackers competing for $20K in prizes, up from a 39-person first experiment.</li>
                <li><strong>U of T Computer Science Student Council, Logistics Coordinator</strong> (Sep 2025 to Apr 2026). I coordinated 12+ workshops and events reaching 400+ students and aligned timelines, approvals and purchasing across three teams, keeping 95% of events on schedule.</li>
-               <li><strong>CodeCipher, Founder</strong> (2024). I started a non-profit teaching coding to 100+ high-school students across 4 schools, with a three-tier curriculum from beginner to advanced. 90% of 80+ participants reported better coding skills and confidence.</li>
              </ul>`
     },
     {
@@ -138,7 +138,7 @@ export const CONTENT = {
     { pos: [46, 34], note: 'Off-duty log: chess (aggressive openings), badminton (aggressive smashes), lifting (aggressively average) and video games.' },
     { pos: [-136, -8], note: 'Lectra went from a blank laptop to a prize-winning prototype in 24 hours. Sleep was not in the training data.' },
     { pos: [166, 22], note: 'Not a single image file out here. The boat and two of the landmarks were modelled in Blender by script, and everything else is generated as the page loads.' },
-    { pos: [-52, -152], note: 'DeerHacks picks 300+ hackers from over 600 applicants. If you’re one of them, come say hi. Bring snacks.' }
+    { pos: [-52, -152], note: 'DeerHacks packs 500+ hackers and 50+ projects into 36 hours. If you’re one of them, come say hi. Bring snacks.' }
   ],
   /* The resume shown in the Logbook. The downloadable PDF lives in /assets (filename below). */
   resume: {
@@ -175,21 +175,22 @@ export const CONTENT = {
       { title: 'Experience & Leadership', entries: [
         { title: 'Finance & Internal Operations Director', right: 'Sep 2026 – Present',
           sub: 'University of Toronto Machine Intelligence Student Team (UTMIST)', subRight: 'Toronto, ON',
-          bullets: ['Built the <strong>$50K+</strong> budget for all <strong>13</strong> departments of a <strong>150+</strong>-volunteer AI/ML club, from conference to hackathons.',
-                    'Automated budgeting in <strong>Excel</strong>: all <strong>13</strong> department budgets now feed a self-updating master budget.',
-                    'Oversee procurement, reimbursements and University funding applications for <strong>10+</strong> ML project teams.'] },
+          bullets: ['Built the <strong>$50K+</strong> budget for <strong>13</strong> departments of North America’s largest undergrad ML club (<strong>2,200+</strong> members).',
+                    'Automated budgeting in <strong>Excel</strong>, rolling <strong>13</strong> department budgets into <strong>1</strong> self-updating master budget.',
+                    'Run procurement, reimbursements and funding applications for <strong>170+</strong> executives across <strong>24+</strong> design teams.'] },
         { title: 'Associate Organizer', right: 'Sep 2026 – Present',
           sub: 'DeerHacks, University of Toronto Mississauga', subRight: 'Mississauga, ON',
-          bullets: ['Help run UTM’s largest hackathon: <strong>36 hours</strong>, <strong>300+</strong> hackers selected from <strong>600+</strong> applicants (~<strong>1 in 2</strong> admitted).',
-                    'Support logistics, technical workshops and sponsor coordination for <strong>300+</strong> participants.'] },
+          bullets: ['Organizing DeerHacks 2027, UTM’s premier hackathon; the 2026 edition drew <strong>500+</strong> hackers and <strong>50+</strong> projects.',
+                    'Coordinate logistics, technical workshops and sponsor relations for a <strong>36-hour</strong>, <strong>500+</strong>-hacker event.'] },
+        { title: 'Media Outreach Director', right: 'Nov 2026 – Present',
+          sub: 'GenAI Genesis, University of Toronto', subRight: 'Toronto, ON',
+          bullets: ['Lead media outreach for Canada’s largest AI hackathon (2026 edition: <strong>800+</strong> hackers, <strong>$20K</strong> in prizes).',
+                    'Run Instagram, LinkedIn and press campaigns for an event that has grown from <strong>39</strong> to <strong>800+</strong> hackers.'] },
         { title: 'Logistics Coordinator', right: 'Sep 2025 – Apr 2026',
           sub: 'U of T Computer Science Student Council', subRight: 'Toronto, ON',
-          bullets: ['Coordinated <strong>12+</strong> technical workshops and events reaching <strong>400+</strong> students.',
-                    'Kept <strong>95%</strong> of events on schedule by aligning timelines, approvals and purchasing across <strong>3</strong> teams.'] },
-        { title: 'Founder', right: '2024',
-          sub: 'CodeCipher (non-profit)',
-          bullets: ['Founded a non-profit teaching coding to <strong>100+</strong> high-school students across <strong>4</strong> schools.',
-                    'Designed a <strong>3</strong>-tier curriculum (beginner to advanced); <strong>90%</strong> of <strong>80+</strong> surveyed reported stronger skills and confidence.'] }
+          bullets: ['Coordinated <strong>12+</strong> technical workshops and events reaching <strong>400+</strong> students over <strong>8</strong> months.',
+                    'Kept <strong>95%</strong> of events on schedule by aligning timelines, approvals and purchasing across <strong>3</strong> teams.'] }
+
       ] },
       { title: 'Technical Skills', rows: [
         ['Statistics', 'regression and model selection, quantile regression, conformal prediction, time series, hypothesis testing'],
@@ -208,7 +209,7 @@ export const CONTENT = {
     stops: [
       { id: 'home', line: 'Ahoy, and welcome aboard! I’ll show you round Muhammad’s islands. He studies statistics at U of T and builds ML tools.' },
       { id: 'about', line: 'The Cabin: the man himself. Statistical Science at the University of Toronto, graduating in 2028.' },
-      { id: 'leadership', line: 'The Observatory! He runs a $50K+ budget for UTMIST, one of U of T’s biggest AI clubs, and helps run the DeerHacks hackathon.' },
+      { id: 'leadership', line: 'The Observatory! He runs a $50K+ budget for UTMIST, North America’s largest undergrad ML club, and helps run the DeerHacks hackathon.' },
       { id: 'gridcast', line: 'GridCast! It forecasts tomorrow’s Ontario power prices every morning, and on a year it had never seen it beat the grid operator’s own forecast by 38%.' },
       { id: 'beaches', line: 'Beach Water: a regression study of E. coli at 10 Toronto beaches. After heavy rain, steer clear of the river mouths!' },
       { id: 'reportback', line: 'ReportBack TO: when Council asks City Hall to report back, did it? He’s loaded 4,395 requests to find out.' },
