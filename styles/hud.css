@@ -71,6 +71,7 @@ a.chipbtn{display:inline-flex;align-items:center;text-decoration:none;color:inhe
 @keyframes smdash{to{stroke-dashoffset:-22}}
 .smap .sm-trail{fill:none;stroke:var(--map-red);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:.1 5.5;opacity:.75}
 .smap .sm-buoy{fill:#c8323c;stroke:var(--paper);stroke-width:.8}
+.smap .sm-ship{fill:#2c4258;stroke:var(--paper);stroke-width:1}
 .smap .sm-boat path{fill:var(--map-red);stroke:var(--paper);stroke-width:2.6;paint-order:stroke;stroke-linejoin:round}
 .smap .cp-ring{fill:none;stroke:var(--map-ink);stroke-width:.8;opacity:.6}
 .smap .cp-dark{fill:var(--map-ink)}

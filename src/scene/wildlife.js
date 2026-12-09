@@ -2,12 +2,17 @@
  * Things that are alive: gulls wheeling over the islands, and dolphins working the
  * open water in pods.
  *
- * Both are pure scenery — no collision, no interaction. Dolphins spend most of each
- * cycle below the surface (hidden by the opaque water) and breach in an arc, kicking
- * up a splash on the way out and back in.
+ * Gulls and dolphins are pure scenery. Dolphins spend most of each cycle below the
+ * surface (hidden by the opaque water) and breach in an arc, kicking up a splash on the
+ * way out and back in.
+ *
+ * Orcas cruise in pods, surfacing to blow every few seconds, and the lead whale breaches
+ * now and then. One pod is curious: sail close and it comes over, circles tighter and
+ * tighter, and gives the boat a nudge (main.js handles the bump from `orcas`).
  */
-import { M, MAT, GEO, Batch, mesh, xf } from './primitives.js';
+import { M, MAT, GEO, Batch, buildModel, mesh, xf } from './primitives.js';
 import { findOpenWater, waveH } from '../utils.js';
+import ORCA from './models/orca.js';
 
 const TAU = Math.PI * 2;
 
@@ -149,6 +154,82 @@ function updateDolphins(dolphins, time, onSplash) {
   }
 }
 
+/* ------------------------------------------------------------------- orcas */
+
+const ORCA_MATS = { dark: M(0x17191d), cream: M(0xf3f3ee), stone: M(0x6f767d) };
+const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+function createOrcas(scene, rng, islands, avoid, pods) {
+  const orcas = [], podList = [];
+  for (let p = 0; p < pods; p++) {
+    const spot = findOpenWater(rng, islands, avoid, { inner: 60, outer: 185, spacing: 55, clearance: 34 });
+    if (!spot) continue;
+    avoid.push(spot);
+    const pod = { hx: spot[0], hz: spot[1], cx: spot[0], cz: spot[1], curious: p === 0, cool: 0, close: 1, dir: rng() < 0.5 ? -1 : 1 };
+    podList.push(pod);
+    const count = p === 0 ? 3 : 2 + Math.floor(rng() * 2);
+    for (let i = 0; i < count; i++) {
+      const g = new THREE.Group(); g.rotation.order = 'YXZ';
+      buildModel(ORCA, g, ORCA_MATS);
+      const scale = i === 0 ? 1.0 : 0.7 + rng() * 0.2;   /* a big lead whale, smaller pod-mates */
+      g.scale.setScalar(scale);
+      scene.add(g);
+      orcas.push({
+        g, pod, scale, R: 12 + i * 4.5 + rng() * 3, a: rng() * TAU, sp: (0.06 + rng() * 0.03),
+        period: 10 + rng() * 4, offset: rng() * 12, breachEvery: i === 0 ? 3 : 0,
+        x: 0, z: 0, y: -5, surfaced: false, breaching: false, up: false, inAir: false
+      });
+    }
+  }
+  return { orcas, pods: podList };
+}
+
+function updateOrcas(o, islands, time, dt, onSplash, boat) {
+  for (const pod of o.pods) {
+    pod.cool = Math.max(0, pod.cool - dt);
+    let tx = pod.hx, tz = pod.hz, want = 1;
+    if (pod.curious && boat && pod.cool <= 0 && Math.hypot(boat.x - pod.hx, boat.z - pod.hz) < 75) {
+      tx = boat.x; tz = boat.z;
+      want = Math.hypot(boat.x - pod.cx, boat.z - pod.cz) < 12 ? 0.22 : 0.7;   /* tighten in for a look */
+    }
+    const dx = tx - pod.cx, dz = tz - pod.cz, d = Math.hypot(dx, dz), step = Math.min(d, 6 * dt);
+    if (d > 1e-3) { pod.cx += dx / d * step; pod.cz += dz / d * step; }
+    pod.close += (want - pod.close) * Math.min(1, dt * 0.6);
+    for (const isl of islands) {   /* never herd the pod over land */
+      const ex = pod.cx - isl.x, ez = pod.cz - isl.z, e = Math.hypot(ex, ez), m = isl.r + 14;
+      if (e < m && e > 1e-3) { pod.cx = isl.x + ex / e * m; pod.cz = isl.z + ez / e * m; }
+    }
+  }
+  for (const w of o.orcas) {
+    const pod = w.pod, R = w.R * pod.close;
+    w.a += (w.sp * pod.dir * Math.max(1, 12 / Math.max(R, 3))) * dt;
+    const x = pod.cx + Math.cos(w.a) * R, z = pod.cz + Math.sin(w.a) * R;
+    const surface = waveH(x, z, time);
+    const tc = (time + w.offset) / w.period, n = Math.floor(tc), cycle = tc - n;
+    const breach = w.breachEvery > 0 && n % w.breachEvery === 0 && cycle < 0.24;
+    let y, pitch;
+    if (breach) {
+      const k = cycle / 0.24;
+      y = surface + Math.sin(k * Math.PI) * 5.2 * w.scale - 1.4;
+      pitch = -Math.cos(k * Math.PI) * 0.95;
+    } else {
+      const up = smooth(0, 0.07, cycle) * (1 - smooth(0.42, 0.52, cycle));
+      y = surface - 3.6 + up * 3.05;
+      pitch = cycle < 0.07 ? -0.22 : (cycle > 0.42 && cycle < 0.52 ? 0.28 : 0);
+    }
+    const inAir = breach && y > surface;
+    if (inAir !== w.inAir) { w.inAir = inAir; if (onSplash) onSplash(x, z, 7); }
+    const blowing = !breach && cycle > 0.07 && cycle < 0.12;
+    if (blowing && !w.up && onSplash) onSplash(x + Math.cos(w.a) * 0.1, z, 1.2);   /* the blow as it surfaces */
+    w.up = blowing;
+    w.x = x; w.z = z; w.y = y;
+    w.surfaced = y > surface - 1.3;
+    w.g.position.set(x, y, z);
+    const tx = -Math.sin(w.a) * Math.sign(pod.dir), tz = Math.cos(w.a) * Math.sign(pod.dir);
+    w.g.rotation.set(pitch, Math.atan2(tx, tz), Math.sin(time * 0.8 + w.offset) * 0.06);
+  }
+}
+
 /* ----------------------------------------------------------------- factory */
 
 /**
@@ -163,15 +244,19 @@ function updateDolphins(dolphins, time, onSplash) {
  * @param {number}   [o.pods]       how many dolphin pods to create
  * @returns {{update: (time: number, onSplash?: Function) => void, gulls: Array, dolphins: Array}}
  */
-export function createWildlife({ scene, rng, islands, gullAnchors, avoid = [], pods = 3 }) {
+export function createWildlife({ scene, rng, orcaRng, islands, gullAnchors, avoid = [], pods = 3, orcaPods = 2 }) {
   const gulls = createGulls(scene, rng, gullAnchors);
   const dolphins = createDolphins(scene, rng, islands, [...avoid], pods);
+  /* orcas draw from their own RNG so adding them never moves anything else in the world */
+  const orca = createOrcas(scene, orcaRng || rng, islands, [...avoid, ...dolphins.map(d => [d.cx, d.cz])], orcaPods);
   return {
     gulls,
     dolphins,
-    update(time, onSplash) {
+    orcas: orca.orcas,
+    update(time, onSplash, dt = 0, boat = null) {
       updateGulls(gulls, time);
       updateDolphins(dolphins, time, onSplash);
+      updateOrcas(orca, islands, time, dt, onSplash, boat);
     },
   };
 }

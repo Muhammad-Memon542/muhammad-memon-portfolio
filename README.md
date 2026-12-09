@@ -17,6 +17,10 @@ build step, no dependencies to install.**
   script (`blender/`) and ship as compact JS data, so they still need no loader or images.
 - **The map is drawn from the real world.** The scroll map isn't hand-drawn; it slices
   the actual island meshes at the waterline, so the coastlines always match what you sail past.
+- **The harbour is busy.** Four named boats (a rival yacht, a tug, an island ferry and a
+  fishing boat) sail their own loops, planned to stay clear of every island. They are
+  solid, they toot when rammed, and each has a statistics joke ready. A curious pod of
+  orcas will swim over and nudge you, and the lead whale breaches now and then.
 - **The sea is a playground.** Rafts of barrels and crates scatter and tumble when you
   plough through them — lighter cargo gets thrown further and barely slows you, while the
   moored buoys shrug you off. There's a wrecked ship listing in open water, dolphin pods
@@ -98,11 +102,12 @@ Then publish the repository root as a static site — there's nothing to build:
 │       ├── water.js         The custom water shader
 │       ├── monuments.js     Per-island landmarks (lighthouse, cabin, observatory…)
 │       ├── flotsam.js       Buoys, barrel/crate rafts, the wreck, the rubber duck
-│       ├── wildlife.js      Circling gulls and breaching dolphin pods
+│       ├── wildlife.js      Circling gulls, breaching dolphins and the orca pods
+│       ├── traffic.js       The harbour's other boats: loops, wakes, collision discs
 │       ├── lookout.js       The tour guide in his crow's nest
 │       ├── fireworks.js     Rockets, bursts and sparkles for the tour
 │       ├── palette.js       Day / dusk / night colour stops
-│       └── models/          Generated Blender models (boat, beach, hall) as JS data
+│       └── models/          Generated Blender models (boats, landmarks, orca) as JS data
 ├── blender/                 Blender scripts for those models; `python3 blender/build.py`
 │                            (needs `pip install bpy==5.3.1`) regenerates src/scene/models/
 ├── vendor/three.min.js      Three.js r128 (MIT)

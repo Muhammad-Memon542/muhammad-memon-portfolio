@@ -68,3 +68,55 @@ def quad(mat, pts):
     bm = bmesh.new()
     bm.faces.new([bm.verts.new(p) for p in pts])
     return add(mat, bm)
+
+
+# ------------------------------------------------------------------ hulls and lofts
+def hull_section(b, s, k, z, crown=0.035, shape=None):
+    """Closed loop for one hull station: starboard sheer -> keel -> port sheer -> deck crown.
+
+    b: half-beam at the sheer, s: sheer height, k: keel height. `shape` is a list of
+    (u, v) pairs from sheer (1, 1) down to near the keel, as fractions of b and s - k.
+    """
+    b = max(b, 0.015)
+    h = s - k
+    shape = shape or [(1.0, 1.0), (0.985, 0.72), (0.93, 0.47), (0.78, 0.24), (0.5, 0.08), (0.2, 0.015)]
+    stbd = [(b * u, k + h * v) for u, v in shape]
+    loop = stbd + [(0.0, k)] + [(-x, y) for x, y in reversed(stbd)]
+    loop.append((0.0, s + crown * min(1.0, b)))
+    return [(x, y, z) for x, y in loop]
+
+
+def loft(rings):
+    """Skin a list of equal-length closed rings (ordered along +z) into a closed solid."""
+    bm = bmesh.new()
+    vs = [[bm.verts.new(p) for p in ring] for ring in rings]
+    n = len(vs[0])
+    for a, b in zip(vs, vs[1:]):
+        for i in range(n):
+            j = (i + 1) % n
+            bm.faces.new((a[i], a[j], b[j], b[i]))
+    bm.faces.new(list(reversed(vs[0])))
+    bm.faces.new(vs[-1])
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-4)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return bm
+
+
+def bisect_y(bm, ys):
+    for y in ys:
+        geom = bm.verts[:] + bm.edges[:] + bm.faces[:]
+        bmesh.ops.bisect_plane(bm, geom=geom, plane_co=(0, y, 0), plane_no=(0, 1, 0))
+    return bm
+
+
+def paint(bm, rule):
+    """Split a mesh into palette parts: rule(centre, normal) -> material name."""
+    buckets = {}
+    bmesh.ops.triangulate(bm, faces=bm.faces[:])
+    for f in bm.faces:
+        f.normal_update()
+        mat = rule(f.calc_center_median(), f.normal)
+        dst = buckets.setdefault(mat, bmesh.new())
+        dst.faces.new([dst.verts.new(v.co) for v in f.verts])
+    for mat, part in buckets.items():
+        add(mat, part)

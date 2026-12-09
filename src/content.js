@@ -239,6 +239,20 @@ export const CONTENT = {
       '<strong>Bonk.</strong>Sample size of buoys hit: growing. Effect on the buoys: none.',
       '<strong>Bonk.</strong>Even LightGBM needed 25 tries to get it right.'
     ],
+    /* the harbour traffic: each boat sails its own loop; bump one and it has something to say */
+    ships: [
+      { id: 'null', kind: 'yacht', name: 'Null Hypothesis',
+        bump: '<strong>Bump.</strong>You hit the <em>Null Hypothesis</em>. Consider it rejected (p < 0.05).' },
+      { id: 'bootstrap', kind: 'tug', name: 'Bootstrap',
+        bump: '<strong>Clunk.</strong>The tug <em>Bootstrap</em> resampled its route 10,000 times and still ran into you.' },
+      { id: 'clt', kind: 'ferry', name: 'Central Limit',
+        bump: '<strong>Toot toot.</strong>You bumped the <em>Central Limit</em> ferry. Given enough trips, everything ends up normal.' },
+      { id: 'overfit', kind: 'trawler', name: 'Overfit',
+        bump: '<strong>Thud.</strong>That was the <em>Overfit</em>. It caught every fish in the training set and none in the test set.' }
+    ],
+    honkBack: '<strong>Toot!</strong>The <em>{name}</em> honks back. Friendly crew.',
+    orca: '<strong>Thunk.</strong>An orca just bumped your boat. They’ve been doing it to sailboats off Spain since 2020. It’s nothing personal.',
+    orcaSpotted: '<strong>Orcas off the bow.</strong>A curious pod is coming over for a closer look.',
     duck: '<strong>Quack.</strong>A rubber duck, all the way out here. It’s been debugging alone for weeks.',
     konami: '<strong>Cheat code accepted.</strong>+30 lives. Statistical power unchanged.',
     away: 'Come back aboard! · Muhammad Memon'

@@ -27,6 +27,7 @@ import { addTree, createMonumentBuilders } from './scene/monuments.js';
 import { PALETTE, SKY_COLS, SKY_NUMS } from './scene/palette.js';
 import { createFlotsam, createShipwreck } from './scene/flotsam.js';
 import { createWildlife } from './scene/wildlife.js';
+import { createTraffic } from './scene/traffic.js';
 import { detectQuality, measureViewport, onViewportChange } from './scene/quality.js';
 import { createLookout } from './scene/lookout.js';
 import { createFireworks } from './scene/fireworks.js';
@@ -690,30 +691,68 @@ const FUN = CONTENT.fun || {};
 /* A two-tone foghorn, synthesized on the spot: no audio files, and it only ever plays
    because the visitor pressed H (or the touch Horn button). */
 let audioCtx = null, lastHonk = -9, honks = 0;
+/* pitch 1 is the boat's own foghorn; ships answer higher or lower. `make` only creates the
+   audio context from a key or tap; otherwise it plays only if sound is already on. */
+function playHorn(pitch = 1, vol = 0.28, len = 0.8, make = false) {
+  try {
+    if (!audioCtx && !make) return;
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const t = audioCtx.currentTime, gain = audioCtx.createGain(), lp = audioCtx.createBiquadFilter();
+    lp.type = 'lowpass'; lp.frequency.value = 650 * Math.sqrt(pitch); lp.Q.value = 3;
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(vol, t + 0.07);
+    gain.gain.setValueAtTime(vol, t + len);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + len + 0.55);
+    lp.connect(gain); gain.connect(audioCtx.destination);
+    for (const f of [92.5, 116.5]) {
+      const o = audioCtx.createOscillator();
+      o.type = 'sawtooth';
+      o.frequency.setValueAtTime(f * pitch * 0.96, t); o.frequency.linearRampToValueAtTime(f * pitch, t + 0.15);
+      o.connect(lp); o.start(t); o.stop(t + len + 0.6);
+    }
+  } catch { /* no audio: the toast still lands */ }
+}
+const SHIP_PITCH = { yacht: 1.9, tug: 1.25, ferry: 0.8, trawler: 1.5 };
+const answered = new Set();
 function honk() {
   if (state.mode === 'intro' || state.plain || state.resume) return;
   const now = performance.now() / 1000;
   if (now - lastHonk < 1.4) return;
   lastHonk = now;
-  try {
-    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    const t = audioCtx.currentTime, gain = audioCtx.createGain(), lp = audioCtx.createBiquadFilter();
-    lp.type = 'lowpass'; lp.frequency.value = 650; lp.Q.value = 3;
-    gain.gain.setValueAtTime(0.0001, t);
-    gain.gain.exponentialRampToValueAtTime(0.28, t + 0.07);
-    gain.gain.setValueAtTime(0.28, t + 0.8);
-    gain.gain.exponentialRampToValueAtTime(0.0001, t + 1.35);
-    lp.connect(gain); gain.connect(audioCtx.destination);
-    for (const f of [92.5, 116.5]) {
-      const o = audioCtx.createOscillator();
-      o.type = 'sawtooth';
-      o.frequency.setValueAtTime(f * 0.96, t); o.frequency.linearRampToValueAtTime(f, t + 0.15);
-      o.connect(lp); o.start(t); o.stop(t + 1.4);
-    }
-  } catch { /* no audio: the toast still lands */ }
+  playHorn(1, 0.28, 0.8, true);
   if (!reduceMotion) state.shake = Math.max(state.shake, 0.22);
+  /* a ship within earshot answers, once each */
+  const near = traffic.nearest(boat.x, boat.z, 55);
+  if (near && !answered.has(near.id)) {
+    answered.add(near.id);
+    setTimeout(() => {
+      playHorn(SHIP_PITCH[near.def.kind] || 1.3, 0.16, 0.45);
+      setTimeout(() => playHorn(SHIP_PITCH[near.def.kind] || 1.3, 0.16, 0.3), 700);
+      if (FUN.honkBack) toast(FUN.honkBack.replace('{name}', near.name), 4200);
+    }, 900);
+    return;
+  }
   if (FUN.horn && honks < FUN.horn.length) toast(FUN.horn[honks++], 4800);
+}
+
+/* Ramming the harbour traffic: each ship says its piece once, then just toots */
+const shipsHeard = new Set();
+let lastShipToast = -99;
+function shipBumped(ship) {
+  playHorn(SHIP_PITCH[ship.def.kind] || 1.3, 0.18, 0.35);
+  if (time - lastShipToast < 5) return;
+  lastShipToast = time;
+  if (!shipsHeard.has(ship.id) && ship.def.bump) { shipsHeard.add(ship.id); toast(ship.def.bump, 5600); }
+}
+/* An orca nudge: one joke, then the pod swims off for a while */
+let orcaSeen = false, orcaJoked = false;
+function orcaBumped(w) {
+  if (time - (w.bumpT || -9) < 1.5) return;
+  w.bumpT = time;
+  splash(w.x, w.z, 6);
+  w.pod.cool = 40;
+  if (!orcaJoked && FUN.orca) { orcaJoked = true; toast(FUN.orca, 6500); }
 }
 document.querySelectorAll('[data-honk]').forEach(b => b.addEventListener('click', honk));
 
@@ -798,7 +837,16 @@ const wildlife = createWildlife({
                 [byId('resume'), 21, 23], [byId('contact'), 24, 27]]
     .filter(([isl]) => isl)
     .map(([isl, radius, height]) => ({ x: isl.x, z: isl.z, radius, height })),
-  avoid: floaters.map(f => [f.x, f.z]).concat(CONTENT.bottles.map(b => b.pos))
+  avoid: floaters.map(f => [f.x, f.z]).concat(CONTENT.bottles.map(b => b.pos)),
+  orcaRng: mulberry32(hashStr('orcas')), orcaPods: quality.orcaPods
+});
+
+/* ---------- harbour traffic ---------- */
+const traffic = createTraffic({
+  scene, rng: mulberry32(hashStr('traffic')), defs: ((CONTENT.fun && CONTENT.fun.ships) || []).slice(0, quality.ships),
+  shadows: quality.flotsamShadows,
+  obstacles: colliders.filter(c => c.island), worldR: WORLD_R,
+  onWake: (x, z, vx, vz, size) => spawnWake(x, z, vx, vz, size, 0.35, 1.5, 0.38)
 });
 const clouds = [];
 for (let i = 0; i < quality.clouds; i++) {
@@ -949,7 +997,7 @@ function autopilot(dt) {
   if (dist < 4.5) { arrive(T); return { thr: 0, steer: 0, boost: false }; }
   if (AP.t > 60) { cancelCourse(); toast('<strong>Autopilot gave up</strong>Something is in the way. Take the helm with the arrow keys or the wheel.'); return { thr: 0, steer: 0, boost: false }; }
   let ax = dx / dist, az = dz / dist;
-  for (const c of colliders) {
+  for (const c of colliders.concat(traffic.circles)) {
     const ex = boat.x - c.x, ez = boat.z - c.z, e = Math.hypot(ex, ez), R = c.island ? 15 : 5;
     if (e >= c.r + BOAT_R + R || e < 1e-4) continue;
     const ux = ex / e, uz = ez / e;
@@ -1024,6 +1072,35 @@ function stepBoat(dt, inp) {
       }
     }
   }
+  /* ships: solid hulls that move, so the bump is measured against their velocity */
+  for (const c of traffic.circles) {
+    const dx = boat.x - c.x, dz = boat.z - c.z, d = Math.hypot(dx, dz), min = c.r + BOAT_R;
+    if (d < min && d > 1e-4) {
+      const ux = dx / d, uz = dz / d;
+      boat.x = c.x + ux * min; boat.z = c.z + uz * min;
+      const vn = (boat.vx - c.vx) * ux + (boat.vz - c.vz) * uz;
+      if (vn < 0) {
+        boat.vx -= 1.4 * vn * ux; boat.vz -= 1.4 * vn * uz;
+        if (vn < -3) {
+          splash(boat.x - ux * BOAT_R, boat.z - uz * BOAT_R, -vn);
+          if (!reduceMotion) state.shake = Math.min(0.8, -vn * 0.06);
+          if (traffic.bump(c.ship, time)) shipBumped(c.ship);
+        }
+      }
+    }
+  }
+  /* orcas: only when they are up at the surface, and they shove rather than block */
+  for (const w of wildlife.orcas) {
+    if (!w.surfaced) continue;
+    const dx = boat.x - w.x, dz = boat.z - w.z, d = Math.hypot(dx, dz), min = 1.5 * w.scale + BOAT_R;
+    if (d < min && d > 1e-4) {
+      const ux = dx / d, uz = dz / d;
+      boat.x = w.x + ux * min; boat.z = w.z + uz * min;
+      boat.vx += ux * 5; boat.vz += uz * 5;
+      if (!reduceMotion) state.shake = Math.max(state.shake, 0.45);
+      orcaBumped(w);
+    }
+  }
   const d0 = Math.hypot(boat.x, boat.z);
   if (d0 > WORLD_R) {
     const ux = boat.x / d0, uz = boat.z / d0, over = d0 - WORLD_R;
@@ -1084,6 +1161,13 @@ function stepFloaters(dt) {
         const vn = b.vx * ux + b.vz * uz; if (vn < 0) { b.vx -= 1.5 * vn * ux; b.vz -= 1.5 * vn * uz; }
       }
     }
+    for (const c of traffic.circles) {   /* ships shoulder the cargo aside */
+      const ex = b.x - c.x, ez = b.z - c.z, e = Math.hypot(ex, ez), m2 = c.r + b.r;
+      if (e < m2 && e > 1e-4) {
+        const ux = ex / e, uz = ez / e; b.x = c.x + ux * m2; b.z = c.z + uz * m2;
+        const vn = (b.vx - c.vx) * ux + (b.vz - c.vz) * uz; if (vn < 0) { b.vx -= 1.3 * vn * ux; b.vz -= 1.3 * vn * uz; }
+      }
+    }
     const bd = Math.hypot(b.x, b.z);
     if (bd > WORLD_R + 20) { b.vx -= b.x / bd * 3 * dt; b.vz -= b.z / bd * 3 * dt; }
   }
@@ -1141,7 +1225,13 @@ function updateBottles(dt) {
 }
 
 function updateAmbient(dt) {
-  wildlife.update(time, splash);
+  wildlife.update(time, splash, dt, state.mode === 'sail' ? boat : null);
+  traffic.update(time, dt);
+  if (!orcaSeen && state.mode === 'sail' && !tour.active) {
+    for (const w of wildlife.orcas) if (w.pod.curious && w.surfaced && Math.hypot(w.x - boat.x, w.z - boat.z) < 45) {
+      orcaSeen = true; if (FUN.orcaSpotted) toast(FUN.orcaSpotted, 4500); break;
+    }
+  }
   for (const c of clouds) { c.g.position.x += c.sp * dt; if (c.g.position.x > 440) c.g.position.x = -440; }
 }
 
@@ -1298,12 +1388,14 @@ function buildMap() {
     ${compass}
     <path class="sm-trail" d="" aria-hidden="true"/>
     <g aria-hidden="true">${buoys.map(() => '<circle class="sm-buoy" r="2.2"/>').join('')}</g>
+    <g aria-hidden="true">${traffic.ships.map(() => '<path class="sm-ship" d="M0,-8.5 L4.8,5.8 L0,3.4 L-4.8,5.8 Z"/>').join('')}</g>
     ${isls}
     <g class="sm-boat" aria-hidden="true"><path d="M0,-10 L6.5,7 L0,3.5 L-6.5,7 Z"/></g>`;
   SM.groups = Array.from(ui.smap.querySelectorAll('.sm-isl'));
   SM.boat = ui.smap.querySelector('.sm-boat');
   SM.trail = ui.smap.querySelector('.sm-trail');
   SM.buoys = Array.from(ui.smap.querySelectorAll('.sm-buoy'));
+  SM.ships = Array.from(ui.smap.querySelectorAll('.sm-ship'));
   syncMapMarks();
 }
 function syncMapMarks() {
@@ -1340,6 +1432,7 @@ function updateScroll(dt) {
   if ((SM.bt += dt) > 0.25) {
     SM.bt = 0;
     buoys.forEach((b, i) => { const el = SM.buoys[i]; if (el) { el.setAttribute('cx', r1(MX(b.x))); el.setAttribute('cy', r1(MY(b.z))); } });
+    traffic.ships.forEach((s, i) => { const el = SM.ships && SM.ships[i]; if (el) el.setAttribute('transform', `translate(${r1(MX(s.x))} ${r1(MY(s.z))}) rotate(${r1(-s.h * 180 / Math.PI)})`); });
   }
 }
 buildMap();

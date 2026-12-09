@@ -12,7 +12,7 @@ import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE.parent / "src" / "scene" / "models"
-MODELS = ["boat", "beach", "hall"]
+MODELS = ["boat", "beach", "hall", "tug", "ferry", "trawler", "orca"]
 
 
 def build(name):
